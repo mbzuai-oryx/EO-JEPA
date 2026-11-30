@@ -9,4 +9,4 @@
 | [EarthNet2021](https://www.earthnet.tech) and its toolkit | data and official ENS | see the EarthNet terms | no |
 | [ERA5-Land](https://cds.climate.copernicus.eu) | weather actions | Copernicus licence | no (needs a CDS account) |
 | [EO-WM](https://github.com/Luo-Z13/EO-WM) benchmark lists and metric code | Extreme Summer / Seasonal benchmarks | no licence | no (fetched by `code/scripts/fetch_eowm.sh`) |
-| Lato fonts (`code/paper/fonts/`) | figures | SIL Open Font License 1.1 | yes |
+| Lato, Doto and Figtree fonts (`code/paper/fonts/`) | figures and the demo video | SIL Open Font License 1.1 (`OFL-*.txt`) | yes |

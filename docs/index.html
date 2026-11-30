@@ -125,7 +125,7 @@
         <div class="section-head">
           <div class="kicker">Demo</div>
           <h2>EO-JEPA in one minute</h2>
-          <p class="lede">The idea, the architecture, and one real cube forecast 700 days ahead from a single observed year, with only the weather as input after that.</p>
+          <p class="lede">Why much of what a satellite sees cannot be forecast, how EO-JEPA predicts the state of the land with the weather as its action, and the "what if?" questions that opens up.</p>
         </div>
         <figure class="panel demo">
           <video controls playsinline preload="metadata" poster="assets/demo/eo_jepa_demo_poster.jpg" width="1280" height="720">
@@ -165,12 +165,11 @@
         <div class="section-head">
           <div class="kicker">Results</div>
           <h2>Long horizons, extremes and the weather response</h2>
-          <p class="lede">Official EarthNetScore (ENS) on EarthNet2021 and the EO-WM benchmarks. EO-JEPA: seed 0, aligned decoder; published results as reported.</p>
+          <p class="lede">Official EarthNetScore (ENS) on the EarthNet2021 long-horizon tracks and the EO-WM benchmarks. EO-JEPA: seed 0, aligned decoder; published results as reported.</p>
         </div>
         <div class="seg fig-tabs" role="tablist" aria-label="Results table">
           <button type="button" role="tab" id="tab-long" aria-controls="tbl-long" aria-selected="true">Long horizon</button>
           <button type="button" role="tab" id="tab-eowm" aria-controls="tbl-eowm" aria-selected="false">Extremes and weather response</button>
-          <button type="button" role="tab" id="tab-en21" aria-controls="tbl-en21" aria-selected="false">100-day tracks</button>
         </div>
 
         <div class="panel" id="tbl-long" role="tabpanel" aria-labelledby="tab-long">
@@ -213,24 +212,6 @@
             </table>
           </div>
           <p class="table-note" style="padding: 0 16px 14px;">Baselines as reported by EO-WM. Three seeds: Extreme Summer ENS 0.272 ± 0.001, DHR 0.756 ± 0.008, PDC 0.594 ± 0.014.</p>
-        </div>
-
-        <div class="panel" id="tbl-en21" role="tabpanel" aria-labelledby="tab-en21" hidden>
-          <div class="results-wrap">
-            <table class="score-table">
-              <thead><tr><th>Model</th><th>IID<small>ENS ↑</small></th><th>OOD<small>ENS ↑</small></th></tr></thead>
-              <tbody>
-                <tr><td>Arcon</td><td>0.280</td><td>0.266</td></tr>
-                <tr><td>Channel-U-Net</td><td>0.290</td><td>0.285</td></tr>
-                <tr><td>EO-WM (released weights, run by us)</td><td>0.317</td><td>0.307</td></tr>
-                <tr><td>ConvLSTM</td><td>0.327</td><td>0.320</td></tr>
-                <tr><td>Earthformer</td><td class="best">0.343</td><td class="best">0.325</td></tr>
-                <tr class="ours"><td>EO-JEPA (ours)</td><td>0.329</td><td>0.320</td></tr>
-                <tr class="ref"><td>Persistence (not ranked)</td><td>0.271</td><td>0.265</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="table-note" style="padding: 0 16px 14px;">10 context → 20 target frames (100 days). At this horizon EO-JEPA remains below Earthformer; three seeds: IID 0.330 ± 0.001, OOD 0.321 ± 0.001.</p>
         </div>
       </div>
     </section>
