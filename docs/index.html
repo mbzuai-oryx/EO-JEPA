@@ -101,7 +101,7 @@
           <div><dt>+4.4</dt><dd>ENS points over the best learned model at 700 days</dd></div>
           <div><dt>+1.7</dt><dd>ENS points on Extreme Summer (0.271 vs. 0.254)</dd></div>
           <div><dt>2&times;</dt><dd>EO-WM's correlation with observed year-to-year change</dd></div>
-          <div><dt>25M</dt><dd>trained predictor parameters; the encoders stay frozen</dd></div>
+          <div><dt>+0.8</dt><dd>ENS points at 200 days, through the 2018 drought</dd></div>
         </dl>
         <p class="wall-note">Background: observed Sentinel-2 time-lapses of 45 EarthNet2021 Seasonal-track cubes, 2017–2020; vegetation in green.</p>
         <a class="scroll-down" href="#overview" aria-label="Scroll to the overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></a>
@@ -112,7 +112,7 @@
     <section class="section section-abstract" id="overview">
       <div class="shell">
         <div class="abstract">
-          <div class="tldr"><span class="tldr-label">TL;DR</span><p>EO-JEPA forecasts Sentinel-2 imagery as an action-conditioned latent world model: weather is the action, the land surface is a latent state, and the rollout never returns to pixels. It sets the best ENS among learned models on Extreme Summer and the 200- and 700-day EarthNet2021 tracks, and doubles the correlation with observed year-to-year vegetation change.</p></div>
+          <div class="tldr"><span class="tldr-label">TL;DR</span><p>EO-JEPA forecasts Sentinel-2 imagery as an action-conditioned latent world model: weather is the action, the land surface is a latent state, and the rollout stays in latent space, with pixels decoded only at the output. It sets the best ENS among learned models on Extreme Summer and the 200- and 700-day EarthNet2021 tracks, and doubles the correlation with observed year-to-year vegetation change.</p></div>
           <p class="kicker">Abstract</p>
           <p class="abstract-text">Forecasting land-surface responses to weather over months to years remains challenging, particularly during droughts and heat extremes. <strong>Pixel-space models devote capacity to unpredictable visual variations, such as clouds and atmospheric noise, and often drift towards typical seasonal patterns during long autoregressive rollouts.</strong> We introduce EO-JEPA, which formulates Earth observation forecasting as action-conditioned latent world modeling, representing the land surface as a latent state and meteorology as an exogenous conditioning signal. Predictions evolve entirely in latent space, with pixels decoded only at the output. EO-JEPA achieves the highest EarthNetScore among learned models on Extreme Summer and the 200- and 700-day EarthNet2021 tracks, improving by 1.7, 0.8 and 4.4 points, respectively. It also doubles the correlation between predicted and observed inter-annual vegetation changes under contrasting weather. Our work establishes latent-state rollout as a practical alternative to pixel-space autoregression for forecasting weather-dependent land-surface dynamics over extended horizons.</p>
         </div>
@@ -125,7 +125,7 @@
         <div class="section-head">
           <div class="kicker">Demo</div>
           <h2>EO-JEPA in one minute</h2>
-          <p class="lede">Why much of what a satellite sees cannot be forecast, how EO-JEPA predicts the state of the land with the weather as its action, and the "what if?" questions that opens up.</p>
+          <p class="lede">Why much of what a satellite sees cannot be forecast, how EO-JEPA predicts the state of the land with the weather as its action, and how its forecasts change with the weather.</p>
         </div>
         <figure class="panel demo">
           <video controls playsinline preload="metadata" poster="assets/demo/eo_jepa_demo_poster.jpg" width="1280" height="720">
@@ -142,7 +142,7 @@
         <div class="section-head">
           <div class="kicker">Method</div>
           <h2>Weather as the action, the land surface as the state</h2>
-          <p class="lede">Frozen encoders define the state, a learned encoder turns daily meteorology into actions, and a block-causal predictor learns the dynamics. Pixels are rendered only at the output, so reconstruction errors never enter the rollout.</p>
+          <p class="lede">Frozen encoders define the state, a learned encoder turns daily meteorology into actions, and a block-causal predictor learns the dynamics. Pixels are decoded only at the output; the rollout itself does not reconstruct images.</p>
         </div>
         <div class="seg fig-tabs" role="tablist" aria-label="Figure">
           <button type="button" role="tab" id="tab-arch" aria-controls="fig-arch" aria-selected="true">Architecture</button>

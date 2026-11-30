@@ -1,8 +1,8 @@
 """One-minute demo video for the project page (docs/assets/demo/eo_jepa_demo.mp4 + poster), for a general audience.
 
 Story: satellites show how the land changed -> pixel forecasters imitate clouds and drift -> EO-JEPA predicts the
-state of the land, with weather as the action -> that makes "what if?" a question you can ask (real example: one
-place, two summers, the model's forecast with each summer's weather) -> what it unlocks beyond Earth observation ->
+state of the land, with weather as the action -> weather response (real example: one place, two summers, the
+model's forecast with each summer's weather) -> possible applications (not evaluated) ->
 evidence -> MBZUAI. All imagery and curves are real: the page's observed tile sprites (docs/assets/tiles) and the
 EO-WM Seasonal-pair forecasts saved by eval_hybrid.py --mode compose (forecast and weather-withheld runs).
 1280 x 720, 24 fps, H.264. Run on a compute node with imageio-ffmpeg: python paper/make_demo_video.py
@@ -390,8 +390,8 @@ def scene_whatif(n, pair, cur, wa, wb):
         u = ease((i - FPS * 3.0) / (FPS * 5.0))
         t = max(1, int(round(u * 20)))
         f = fig()
-        heading(f, "What it unlocks", "Weather becomes a question you can ask: what if?", a)
-        f.text(L, 0.735, f"The same place near {place} in two summers with different weather: the forecasts follow the weather.",
+        heading(f, "Weather response", "One place, two summers with different weather", a)
+        f.text(L, 0.735, f"Near {place}: forecasts from the same model, each given that summer's observed weather.",
                fontsize=15, color=MUTED, alpha=a)
         for j, (k, (rain, temp, start), col) in enumerate((("a", wa, LAGOON), ("b", wb, SAND))):
             o, p, q = cur[k]
@@ -422,16 +422,16 @@ def scene_whatif(n, pair, cur, wa, wb):
 
 
 def scene_uses(n):
-    uses = [("Food security", "crop outlooks driven by seasonal weather forecasts", GREEN),
-            ("Drought & heat", "early warning of where vegetation will suffer, and when", SAND),
-            ("Wildfire", "how dry the fuel will be under the weather to come", CORAL),
-            ("Water & insurance", "stress-testing regions against wet and dry seasons", LAGOON),
-            ("Climate adaptation", "running landscapes forward under future climates", TIDE)]
+    uses = [("Agriculture", "crop-condition outlooks from seasonal weather forecasts", GREEN),
+            ("Drought & heat", "early signs of vegetation stress", SAND),
+            ("Wildfire", "vegetation dryness under expected weather", CORAL),
+            ("Water management", "planning for wet and dry seasons", LAGOON),
+            ("Climate studies", "vegetation response under climate scenarios", TIDE)]
     out = []
     for i in range(n):
         a = fade(i, n)
         f = fig()
-        heading(f, "Beyond Earth observation", "Any weather sequence can drive the land forward", a)
+        heading(f, "Possible applications", "Where weather-conditioned forecasts could help", a)
         for k, (ttl, sub, col) in enumerate(uses):
             ak = ease((i - FPS * (0.6 + 0.6 * k)) / (FPS * 0.5)) * a
             y = 0.62 - 0.105 * k
@@ -439,18 +439,20 @@ def scene_uses(n):
                                         fc=col, ec="none", alpha=ak))
             f.text(L + 0.02, y + 0.008, ttl, fontsize=20, fontweight="bold", va="center", color=FG, alpha=ak)
             f.text(0.33, y + 0.008, sub, fontsize=17, color=MUTED, va="center", alpha=ak)
-        f.text(L, 0.08, "In this work the model is tested with the weather that actually happened; seasonal forecasts or "
-               "climate scenarios can be plugged in the same way.", fontsize=12.5, color=MUTED,
-               alpha=ease((i - FPS * 4.0) / (FPS * 0.6)) * a)
+        fa = ease((i - FPS * 4.0) / (FPS * 0.6)) * a
+        f.text(L, 0.095, "Not evaluated in this work: the model was tested with the weather that actually happened.",
+               fontsize=12.5, color=MUTED, alpha=fa)
+        f.text(L, 0.06, "Using seasonal forecasts or climate scenarios as input is future work.", fontsize=12.5,
+               color=MUTED, alpha=fa)
         out.append(grab(f))
     return out
 
 
 def scene_numbers(n):
     items = [("+4.4", "points", "forecasting 700 days ahead,", "over the best learned model"),
+             ("+0.8", "points", "forecasting 200 days ahead,", "through the 2018 drought"),
              ("+1.7", "points", "on summer extremes,", "heat waves and droughts"),
-             ("2×", "", "the year-to-year weather", "response of prior models"),
-             ("25M", "parameters", "trained; the image", "encoders stay frozen")]
+             ("2×", "", "the year-to-year weather", "response of prior models")]
     out = []
     for i in range(n):
         a = fade(i, n)
@@ -459,7 +461,7 @@ def scene_numbers(n):
         for k, (big, unit, l1, l2) in enumerate(items):
             al = ease((i - FPS * 0.4 * k) / (FPS * 0.5)) * a
             x = L + 0.1075 + 0.215 * k
-            f.text(x, 0.55, big, ha="center", fontsize=56, fontweight="bold", color=[GREEN, SAND, LAGOON, TIDE][k],
+            f.text(x, 0.55, big, ha="center", fontsize=56, fontweight="bold", color=[GREEN, TIDE, SAND, LAGOON][k],
                    alpha=al)
             f.text(x, 0.45, unit, ha="center", fontsize=13, color=MUTED, alpha=al)
             f.text(x, 0.38, l1, ha="center", fontsize=15, color=FG, alpha=al)

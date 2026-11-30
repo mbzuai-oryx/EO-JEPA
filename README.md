@@ -31,7 +31,6 @@ at the output. On EarthNet2021 and the EO-WM benchmarks:
 | **+0.8** | ENS points on the 200-day Extreme track, through the 2018 drought (0.282 vs. 0.274) |
 | **+1.7** | ENS points on Extreme Summer (0.271 vs. 0.254 for EO-WM and Earthformer) |
 | **2×** | EO-WM's correlation between predicted and observed year-to-year change (PDC 0.587 vs. 0.294) |
-| **25M** | trained predictor parameters; the DOFA and EO-VAE encoders stay frozen |
 
 Withholding the weather lowers the pair-difference correlation from 0.587 to 0.432 but the EarthNet2021 score by less
 than a point: accuracy metrics alone cannot show whether a forecaster responds to weather. At the standard 100-day
