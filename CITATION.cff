@@ -2,8 +2,8 @@ cff-version: 1.2.0
 license: MIT
 message: "If you use this code, the EO-JEPA weights or results, please cite the paper below."
 title: "EO-JEPA: Learning Long-Horizon Dynamics of Earth Observation"
-repository-code: "https://github.com/Diaa340/EO-JEPA"
-url: "https://diaa340.github.io/EO-JEPA/"
+repository-code: "https://github.com/mbzuai-oryx/EO-JEPA"
+url: "https://mbzuai-oryx.github.io/EO-JEPA/"
 authors:
   - family-names: Abuhani
     given-names: Diaa Addeen

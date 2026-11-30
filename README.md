@@ -7,13 +7,13 @@
 <sup>1</sup>MBZUAI · <sup>2</sup>MIT · <sup>3</sup>IBM · <sup>4</sup>Linköping University · <sup>5</sup>Australian National University
 <br><sup>\*</sup>Corresponding author
 
-[![Project page](https://img.shields.io/badge/Project-Page-1a6599?style=flat-square)](https://diaa340.github.io/EO-JEPA/)
+[![Project page](https://img.shields.io/badge/Project-Page-1a6599?style=flat-square)](https://mbzuai-oryx.github.io/EO-JEPA/)
 [![Paper](https://img.shields.io/badge/arXiv-coming%20soon-b31b1b?style=flat-square)](#citation)
 [![Model](https://img.shields.io/badge/Model-Hugging%20Face-ffcc4d?style=flat-square)](https://huggingface.co/Diaa241/EO-JEPA)
 [![Cite](https://img.shields.io/badge/Cite-BibTeX-3a8f5c?style=flat-square)](#citation)
 [![License: MIT](https://img.shields.io/badge/License-MIT-5b8bc7?style=flat-square)](LICENSE)
 
-**Website: [diaa340.github.io/EO-JEPA](https://diaa340.github.io/EO-JEPA/)** · [Demo video](https://diaa340.github.io/EO-JEPA/#demo) · [Results](https://diaa340.github.io/EO-JEPA/#results) · [Findings](https://diaa340.github.io/EO-JEPA/#findings) · [Model on Hugging Face](https://huggingface.co/Diaa241/EO-JEPA)
+**Website: [mbzuai-oryx.github.io/EO-JEPA](https://mbzuai-oryx.github.io/EO-JEPA/)** · [Demo video](https://mbzuai-oryx.github.io/EO-JEPA/#demo) · [Results](https://mbzuai-oryx.github.io/EO-JEPA/#results) · [Findings](https://mbzuai-oryx.github.io/EO-JEPA/#findings) · [Model on Hugging Face](https://huggingface.co/Diaa241/EO-JEPA)
 
 <img src="docs/assets/figures/fig_hook.png" alt="Seasonal pair-difference correlation against Extreme Summer ENS: EO-JEPA reaches twice the correlation of prior models and the highest ENS." width="70%">
 
@@ -35,7 +35,7 @@ at the output. On EarthNet2021 and the EO-WM benchmarks:
 Withholding the weather lowers the pair-difference correlation from 0.587 to 0.432 but the EarthNet2021 score by less
 than a point: accuracy metrics alone cannot show whether a forecaster responds to weather.
 
-**Project page:** <https://diaa340.github.io/EO-JEPA/>: results tables, findings and forecast figures.
+**Project page:** <https://mbzuai-oryx.github.io/EO-JEPA/>: results tables, findings and forecast figures.
 
 ## How it works
 
@@ -78,7 +78,7 @@ Data, model weights, run outputs and logs are not in the repository. They live u
 ## Setup
 
 ```bash
-git clone https://github.com/Diaa340/EO-JEPA && cd EO-JEPA/code
+git clone https://github.com/mbzuai-oryx/EO-JEPA && cd EO-JEPA/code
 export EOJ_ROOT=/path/to/data
 EOJ_ROOT=$EOJ_ROOT bash cluster/setup.sh   # rewrites the absolute paths in code/configs, creates code/.env (Python 3.11)
 .env/bin/python scripts/download_weights.py --root $EOJ_ROOT
