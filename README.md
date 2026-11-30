@@ -33,8 +33,7 @@ at the output. On EarthNet2021 and the EO-WM benchmarks:
 | **2×** | EO-WM's correlation between predicted and observed year-to-year change (PDC 0.587 vs. 0.294) |
 
 Withholding the weather lowers the pair-difference correlation from 0.587 to 0.432 but the EarthNet2021 score by less
-than a point: accuracy metrics alone cannot show whether a forecaster responds to weather. At the standard 100-day
-horizon EO-JEPA stays below Earthformer (IID 0.329 vs. 0.343).
+than a point: accuracy metrics alone cannot show whether a forecaster responds to weather.
 
 **Project page:** <https://diaa340.github.io/EO-JEPA/>: results tables, findings and forecast figures.
 
