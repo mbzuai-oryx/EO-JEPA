@@ -1,0 +1,29 @@
+# Residual pixel read-out on the frozen world model: stage 2-AC, learned meteo encoder (E-OBS), weather + Tessera land context, frozen DOFA encoder
+data:
+  root: /nfs-stor/diaa.abuhani/eojepa/data/earthnet2021
+  stats: /nfs-stor/diaa.abuhani/eojepa/stats/stats.npz
+  weather: /nfs-stor/diaa.abuhani/eojepa/stats/weather_train.npz
+  val_frac: 0.02
+  workers: 10
+  val_workers: 4
+model:
+  world_ckpt: /nfs-stor/diaa.abuhani/eojepa/runs/stage2_ac_meteo_tessera_dofa/best.pt
+  residual: true            # heads predict the change from the last cloud-free context pixel
+  decoder: {d: 512, depth: 4, heads: 8}
+loss:
+  token_valid_frac: 0.5
+optim:
+  batch_size: 8
+  lr: 3.0e-4
+  final_lr: 1.0e-6
+  wd: 0.01
+  warmup: 500
+  total_steps: 6000
+  clip: 1.0
+run:
+  dir: /nfs-stor/diaa.abuhani/eojepa/runs/readout_ac_meteo_tessera_dofa_res
+  seed: 0
+  log_every: 50
+  val_every: 1000
+  val_batches: 0
+  budget_h: 12

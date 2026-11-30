@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\caption{\textbf{Paired ENS differences} (95\% CI). Seasonal: bootstrap over MGRS tiles; Extreme (4 tiles): cubes resampled within tiles.}
+\label{tab:gains}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcc}
+\toprule
+Comparison & Extreme & Seasonal \\
+\midrule
+Ours + anchor $-$ Persistence & +0.099 [+0.097, +0.101] & +0.082 [+0.071, +0.094] \\
+Ours + anchor $-$ Ours, full weather & +0.000 [-0.000, +0.000] & +0.029 [+0.024, +0.034] \\
+Ours + anchor $-$ Seasonal anchor & -- & +0.030 [+0.021, +0.042] \\
+Ours, weather fade $-$ Ours, full weather & -0.004 [-0.004, -0.004] & -0.004 [-0.006, -0.002] \\
+\bottomrule
+\end{tabular}}
+\end{table}

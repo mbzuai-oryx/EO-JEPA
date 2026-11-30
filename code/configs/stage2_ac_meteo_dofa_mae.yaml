@@ -1,0 +1,37 @@
+# Stage 2-AC (meteo conditioning, E-OBS) with the DOFA ViT-B/16 encoder adapted to EarthNet2021 by continued MAE pretraining (then frozen): V-JEPA 2-AC-style block-causal predictor, frozen DOFA encoder
+data:
+  root: /nfs-stor/diaa.abuhani/eojepa/data/earthnet2021
+  stats: /nfs-stor/diaa.abuhani/eojepa/stats/stats.npz
+  weather: /nfs-stor/diaa.abuhani/eojepa/stats/weather_train.npz
+
+  meso: true                # raw daily E-OBS field (150 x 5 x 40 x 40)
+  val_frac: 0.02
+  workers: 10
+  val_workers: 4
+model:
+  stage1_ckpt: /nfs-stor/diaa.abuhani/eojepa/runs/stage1/best.pt   # predictor blocks only (in/out projections re-initialised)
+  encoder: dofa             # frozen DOFA ViT-B/16 (wavelength-conditioned: exactly R, G, B, NIR)
+  dofa_ckpt: /nfs-stor/diaa.abuhani/eojepa/runs/dofa_mae/encoder_final.pth
+  cond: meteo
+  p_drop: 0.15              # meteo action tokens -> null, per clip
+  latent: laplace
+  grad_ckpt: true
+loss:
+  token_valid_frac: 0.5
+  latent_weight: 0.5
+optim:
+  batch_size: 8
+  lr: 1.0e-4                # pretrained V-JEPA 2 predictor weights
+  new_lr_scale: 3.0         # conditioning embeddings, [CLD], DEM, Laplace head
+  final_lr: 1.0e-6
+  wd: 0.04
+  warmup: 1000
+  total_steps: 30000
+  clip: 1.0
+run:
+  dir: /nfs-stor/diaa.abuhani/eojepa/runs/stage2_ac_meteo_dofa_mae
+  seed: 0
+  log_every: 50
+  val_every: 1000
+  val_batches: 0
+  budget_h: 23.5

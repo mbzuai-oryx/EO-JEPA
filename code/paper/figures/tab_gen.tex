@@ -1,0 +1,26 @@
+\begin{table*}[t]
+\centering
+\caption{\textbf{GreenEarthNet.} Official NDVI scores on vegetation pixels (R$^2$, RMSE, NSE) and the weather-response suite (PDC, DHR on matched pairs). Baselines: released weights, re-scored with the same scripts as ours. $^\ddagger$: as reported by Benson et al.\ 2024 (ood-t only, two decimals). Ours: fine-tuned on GreenEarthNet. Level calibration: per-pixel shift towards the last clear context NDVI with one weight fitted on val\_chopped (R$^2$ unchanged by construction; response metrics not recomputed). Bold: best; underline: second best; gray rows are not ranked.}
+\label{tab:gen}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{l|ccccc|ccc|c}
+\toprule
+\multirow{2}{*}{Model} & \multicolumn{5}{c|}{OOD-t} & \multicolumn{3}{c|}{OOD-s} & \multicolumn{1}{c}{OOD-st} \\
+ & R$^2$$\uparrow$ & RMSE$\downarrow$ & NSE$\uparrow$ & PDC$\uparrow$ & DHR$\uparrow$ & R$^2$$\uparrow$ & PDC$\uparrow$ & DHR$\uparrow$ & R$^2$$\uparrow$ \\
+\midrule
+\multicolumn{10}{l}{\textit{Released weights, re-scored}} \\
+Contextformer (3 seeds) & \textbf{0.622} & \textbf{0.141} & \textbf{0.090} & \underline{0.794} & \textbf{0.950} & \textbf{0.542} & 0.666 & \underline{0.764} & \textbf{0.581} \\
+PredRNN & \underline{0.611} & 0.148 & \underline{0.035} & 0.759 & 0.900 & \underline{0.538} & \underline{0.701} & 0.759 & \underline{0.573} \\
+SimVP & 0.603 & \underline{0.145} & \underline{0.035} & 0.740 & 0.895 & 0.443 & 0.699 & 0.747 & 0.544 \\
+ConvLSTM & 0.581 & 0.166 & $-$0.159 & 0.675 & 0.887 & 0.505 & 0.586 & 0.716 & 0.550 \\
+Earthformer$^\ddagger$ & 0.520 & 0.160 & $-$0.130 & -- & -- & -- & -- & -- & -- \\
+\midrule
+\multicolumn{10}{l}{\textit{Latent world models (ours)}} \\
+\textbf{EO-JEPA-AC, aligned decoder} & \underline{0.611} & 0.165 & $-$0.145 & 0.789 & 0.919 & 0.522 & 0.684 & 0.760 & 0.555 \\
+\quad + level calibration (val-fitted) & \underline{0.611} & 0.153 & $-$0.034 & -- & -- & 0.522 & -- & -- & 0.555 \\
+\quad response mode (Tessera off) & 0.569 & 0.165 & $-$0.168 & \textbf{0.817} & \underline{0.945} & 0.505 & \textbf{0.728} & \textbf{0.778} & 0.529 \\
+\quad response mode + level calibration & 0.569 & 0.159 & $-$0.105 & -- & -- & 0.505 & -- & -- & 0.530 \\
+\bottomrule
+\end{tabular}}
+\end{table*}

@@ -1,0 +1,21 @@
+{
+ "pred": "/nfs-stor/diaa.abuhani/eojepa/preds/gv1_hybrid_nc/forecast",
+ "n_cubes": 952,
+ "rmse_pixel_raw": 0.14673498141240152,
+ "candidates": {
+  "1": {
+   "alpha": 0.38038016923968165,
+   "rmse_pixel": 0.14303265143877703
+  },
+  "3": {
+   "alpha": 0.2784266587151658,
+   "rmse_pixel": 0.14363267205100555
+  },
+  "5": {
+   "alpha": 0.2362824103966321,
+   "rmse_pixel": 0.1439022871272008
+  }
+ },
+ "K": 1,
+ "alpha": 0.38038016923968165
+}

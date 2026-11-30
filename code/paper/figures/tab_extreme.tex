@@ -1,0 +1,33 @@
+\begin{table*}[t]
+\centering
+\caption{\textbf{Extreme Summer benchmark.} EO-WM benchmark (30-frame windows around summer extremes), published rows as reported by EO-WM. P-/N-MAE: pixel / NDVI MAE; TN-MAE: trough NDVI MAE; DAE: drop-amplitude error; bins by extreme severity. Bold: best; underline: second best; gray rows are not ranked.}
+\label{tab:extreme}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{l|ccc|cc|cc|cc}
+\toprule
+\multirow{2}{*}{Model} & \multicolumn{3}{c|}{Overall} & \multicolumn{2}{c|}{Low extremes} & \multicolumn{2}{c|}{Mid extremes} & \multicolumn{2}{c}{High extremes} \\
+ & ENS$\uparrow$ & P-MAE$\downarrow$ & N-MAE$\downarrow$ & TN-MAE$\downarrow$ & DAE$\downarrow$ & TN-MAE$\downarrow$ & DAE$\downarrow$ & TN-MAE$\downarrow$ & DAE$\downarrow$ \\
+\midrule
+\multicolumn{10}{l}{\textit{Published, deterministic}} \\
+SimVP & 0.118 & 0.069 & 0.185 & 0.214 & 0.286 & 0.228 & 0.284 & 0.225 & 0.290 \\
+PhyDNet & 0.116 & 0.092 & 0.264 & 0.273 & 0.332 & 0.276 & 0.346 & 0.246 & 0.346 \\
+PredRNN & 0.059 & 0.136 & 0.376 & 0.378 & 0.317 & 0.381 & 0.323 & 0.372 & 0.315 \\
+PredRNN v2 & 0.143 & 0.066 & 0.236 & 0.264 & 0.296 & 0.287 & 0.310 & 0.275 & 0.307 \\
+TAU & 0.135 & 0.078 & 0.229 & 0.246 & 0.323 & 0.255 & 0.352 & 0.244 & 0.349 \\
+Earthformer & 0.254 & 0.035 & 0.110 & 0.127 & 0.223 & 0.135 & 0.280 & 0.134 & 0.308 \\
+\midrule
+\multicolumn{10}{l}{\textit{Published, generative}} \\
+Wan2.1-Fun-InP* & 0.203 & 0.043 & 0.135 & 0.137 & 0.218 & 0.145 & 0.254 & 0.143 & 0.269 \\
+Latte & 0.148 & 0.058 & 0.198 & 0.193 & 0.234 & 0.197 & 0.287 & 0.202 & 0.302 \\
+EO-WM & 0.254 & 0.033 & 0.111 & 0.127 & 0.219 & \underline{0.130} & \underline{0.243} & \underline{0.128} & \underline{0.237} \\
+\midrule
+\multicolumn{10}{l}{\textit{Latent world models (ours)}} \\
+EO-JEPA-AC, frozen decoder & 0.246 & 0.037 & 0.132 & 0.134 & \textbf{0.133} & 0.169 & \textbf{0.176} & 0.180 & \textbf{0.161} \\
+\textbf{EO-JEPA-AC, aligned decoder} & \textbf{0.271} & \textbf{0.029} & \textbf{0.102} & \textbf{0.111} & 0.163 & \textbf{0.127} & 0.263 & \textbf{0.124} & 0.270 \\
+\quad response mode (Tessera off) & \underline{0.269} & \underline{0.030} & \underline{0.105} & \underline{0.115} & \underline{0.154} & 0.131 & 0.246 & 0.129 & 0.252 \\
+\midrule
+\textcolor{gray}{Persistence} & \textcolor{gray}{0.129} & \textcolor{gray}{0.061} & \textcolor{gray}{0.173} & \textcolor{gray}{0.177} & \textcolor{gray}{0.282} & \textcolor{gray}{0.186} & \textcolor{gray}{0.427} & \textcolor{gray}{0.197} & \textcolor{gray}{0.464} \\
+\bottomrule
+\end{tabular}}
+\end{table*}

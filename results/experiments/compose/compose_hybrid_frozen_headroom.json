@@ -1,0 +1,165 @@
+{
+ "extreme": {
+  "joint": {
+   "ndvi_mae": 0.13157805895020216,
+   "trough_ndvi_mae": 0.14684738696634594,
+   "drop_amplitude_error": 0.15653663530325868
+  },
+  "best_single_crossfit": {
+   "ndvi_mae": 0.13350871866115477,
+   "trough_ndvi_mae": 0.14879555430203778,
+   "drop_amplitude_error": 0.1531677030316202
+  },
+  "best_weighting_crossfit": {
+   "ndvi_mae": 0.12844640829688428,
+   "trough_ndvi_mae": 0.14239848763990845,
+   "drop_amplitude_error": 0.16040688016791438
+  },
+  "oracle_all": {
+   "ndvi_mae": 0.13471091909417124,
+   "trough_ndvi_mae": 0.13395036021991777,
+   "drop_amplitude_error": 0.10848775558177837
+  },
+  "oracle_small": {
+   "ndvi_mae": 0.130112060539204,
+   "trough_ndvi_mae": 0.13578629848524554,
+   "drop_amplitude_error": 0.12911096958710888
+  },
+  "gate_crossfit": {
+   "ndvi_mae": 0.13316074972262498,
+   "trough_ndvi_mae": 0.1488071217738814,
+   "drop_amplitude_error": 0.15065918284684926
+  },
+  "gate_choice_counts": {
+   "no_tessera": 710,
+   "no_weather": 333,
+   "forecast": 255,
+   "(0.75, 0.25)": 33,
+   "(0.75, 0.5)": 12,
+   "(1.0, 0.25)": 68,
+   "(0.5, 0.5)": 29
+  },
+  "rule_crossfit": {
+   "ndvi_mae": 0.13809757157862929,
+   "trough_ndvi_mae": 0.1552579871942745,
+   "drop_amplitude_error": 0.14188608484005918
+  },
+  "ci95_gate_minus_best_single": {
+   "ndvi_mae": [
+    -0.0010987070267412205,
+    0.00040672388142680335
+   ],
+   "trough_ndvi_mae": [
+    -0.0024701986539025127,
+    0.0024135015903415185
+   ],
+   "drop_amplitude_error": [
+    -0.005296659798599497,
+    0.000341229939329924
+   ]
+  },
+  "ci95_gate_minus_best_weighting": {
+   "ndvi_mae": [
+    0.004026932939736895,
+    0.0054374660058966635
+   ],
+   "trough_ndvi_mae": [
+    0.004434404547120414,
+    0.008740348719398956
+   ],
+   "drop_amplitude_error": [
+    -0.012528217541864773,
+    -0.006975127451858147
+   ]
+  }
+ },
+ "seasonal": {
+  "joint": {
+   "per_window_ndvi_mae": 0.11316462800598269,
+   "DRR_mean": 1.0068209220377637,
+   "DHR": 0.7234683629059256,
+   "PDC_spearman": 0.55164907529007
+  },
+  "best_single_crossfit": {
+   "per_window_ndvi_mae": 0.11336273597285279,
+   "DRR_mean": 1.0474581927352844,
+   "DHR": 0.7351858051556746,
+   "PDC_spearman": 0.5383529693925936
+  },
+  "best_weighting_crossfit": {
+   "per_window_ndvi_mae": 0.11200122020185047,
+   "DRR_mean": 1.053240192401488,
+   "DHR": 0.7321727485771677,
+   "PDC_spearman": 0.5688149886336883
+  },
+  "oracle_all": {
+   "per_window_ndvi_mae": 0.10894259238779432,
+   "DRR_mean": 0.980611483002642,
+   "DHR": 0.7944425845329762,
+   "PDC_spearman": 0.7467293660102526
+  },
+  "oracle_small": {
+   "per_window_ndvi_mae": 0.1093303325217246,
+   "DRR_mean": 0.9491501860129693,
+   "DHR": 0.7589554737194509,
+   "PDC_spearman": 0.6562352721571626
+  },
+  "gate_crossfit": {
+   "per_window_ndvi_mae": 0.11263460785522526,
+   "DRR_mean": 0.9220685188691478,
+   "DHR": 0.7053900234348845,
+   "PDC_spearman": 0.518311087329666
+  },
+  "gate_choice_counts": {
+   "no_tessera": 54,
+   "no_weather": 108,
+   "forecast": 88,
+   "(0.75, 0.25)": 20,
+   "(0.75, 0.5)": 10,
+   "(1.0, 0.25)": 33,
+   "(0.5, 0.5)": 109
+  },
+  "rule_crossfit": {
+   "per_window_ndvi_mae": 0.11415837782251162,
+   "DRR_mean": 1.0009748555609053,
+   "DHR": 0.7167726816203549,
+   "PDC_spearman": 0.48120883938430864
+  },
+  "ci95_gate_minus_best_single": {
+   "per_window_ndvi_mae": [
+    -0.001686382749933061,
+    0.00022821761633405447
+   ],
+   "DRR_mean": [
+    -0.15519963024838362,
+    -0.09353409535329756
+   ],
+   "DHR": [
+    -0.04317036454869713,
+    -0.016620496004824317
+   ],
+   "PDC_spearman": [
+    -0.06436057307062959,
+    0.02100187436218462
+   ]
+  },
+  "ci95_gate_minus_best_weighting": {
+   "per_window_ndvi_mae": [
+    -0.00030541947730094234,
+    0.001683324571232999
+   ],
+   "DRR_mean": [
+    -0.15904773676466208,
+    -0.10329871133992817
+   ],
+   "DHR": [
+    -0.03947830098977598,
+    -0.014983276584204707
+   ],
+   "PDC_spearman": [
+    -0.09194878532558998,
+    -0.01272864964800997
+   ]
+  }
+ }
+}

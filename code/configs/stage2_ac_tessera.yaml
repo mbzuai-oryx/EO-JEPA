@@ -1,0 +1,34 @@
+# Stage 2-AC (tessera conditioning): V-JEPA 2-AC-style block-causal predictor, frozen stage-1 encoder
+data:
+  root: /nfs-stor/diaa.abuhani/eojepa/data/earthnet2021
+  stats: /nfs-stor/diaa.abuhani/eojepa/stats/stats.npz
+  weather: /nfs-stor/diaa.abuhani/eojepa/stats/weather_train.npz
+  tessera: /nfs-stor/diaa.abuhani/eojepa/tessera/tessera_train_y-1.npz   # Tessera v1, year before the cube starts
+  val_frac: 0.02
+  workers: 10
+  val_workers: 4
+model:
+  stage1_ckpt: /nfs-stor/diaa.abuhani/eojepa/runs/stage1/best.pt
+  cond: tessera
+  p_drop: 0.15              # Tessera prefix -> null, per clip
+  latent: laplace
+  grad_ckpt: true
+loss:
+  token_valid_frac: 0.5
+  latent_weight: 0.5
+optim:
+  batch_size: 8
+  lr: 1.0e-4                # pretrained V-JEPA 2 predictor weights
+  new_lr_scale: 3.0         # conditioning embeddings, [CLD], DEM, Laplace head
+  final_lr: 1.0e-6
+  wd: 0.04
+  warmup: 1000
+  total_steps: 30000
+  clip: 1.0
+run:
+  dir: /nfs-stor/diaa.abuhani/eojepa/runs/stage2_ac_tessera
+  seed: 0
+  log_every: 50
+  val_every: 1000
+  val_batches: 0
+  budget_h: 23.5

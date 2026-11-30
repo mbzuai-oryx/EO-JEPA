@@ -1,0 +1,63 @@
+{
+ "gpu": "NVIDIA A100-SXM4-40GB",
+ "params_m": {
+  "dofa_encoder_frozen": 111.312128,
+  "eovae_encoder_frozen": 40.176128,
+  "eovae_decoder_aligned": 55.338017,
+  "eovae_total": 95.514145,
+  "predictor_trained": 24.975488,
+  "earthformer_trained": 60.61838
+ },
+ "ours_batch1": {
+  "dofa_ctx": {
+   "gflops_per_cube": 465.061545472,
+   "ms_per_cube": 5.372921625773111
+  },
+  "eovae_enc_ctx": {
+   "gflops_per_cube": 2735.569539072,
+   "ms_per_cube": 48.37353229522705
+  },
+  "predictor": {
+   "gflops_per_cube": 2721.18359424,
+   "ms_per_cube": 312.7674102783203
+  },
+  "decoder": {
+   "gflops_per_cube": 12453.562128384,
+   "ms_per_cube": 171.35508060455322
+  },
+  "total": {
+   "gflops_per_cube": 18375.376807168,
+   "ms_per_cube": 537.8689448038738
+  }
+ },
+ "earthformer_batch1": {
+  "gflops_per_cube": 1807.197208576,
+  "ms_per_cube": 85.8788251876831
+ },
+ "ours_batch8": {
+  "dofa_ctx": {
+   "gflops_per_cube": 464.954289344,
+   "ms_per_cube": 3.971006472905476
+  },
+  "eovae_enc_ctx": {
+   "gflops_per_cube": 2734.282822144,
+   "ms_per_cube": 43.77450942993164
+  },
+  "predictor": {
+   "gflops_per_cube": 2721.18359424,
+   "ms_per_cube": 91.88684821128845
+  },
+  "decoder": {
+   "gflops_per_cube": 12452.826893312,
+   "ms_per_cube": 168.1761085987091
+  },
+  "total": {
+   "gflops_per_cube": 18373.247599039998,
+   "ms_per_cube": 307.8084727128347
+  }
+ },
+ "earthformer_batch8": {
+  "gflops_per_cube": 1807.197208576,
+  "ms_per_cube": 80.27296960353851
+ }
+}

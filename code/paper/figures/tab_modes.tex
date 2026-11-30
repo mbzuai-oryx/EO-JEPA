@@ -1,0 +1,16 @@
+\begin{table*}[t]
+\centering
+\caption{\textbf{Operating modes of one model.} Forecast mode uses the Tessera land prior; response mode replaces it by the learned null token (Tessera was dropped at random in training). Shaded: the mode the benchmark's question calls for (accuracy $\rightarrow$ forecast; weather response $\rightarrow$ response), fixed before evaluation.}
+\label{tab:modes}
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{l|cc|cc|ccc|cc|cc}
+\toprule
+ & \multicolumn{2}{c|}{EN21 (ENS)} & \multicolumn{2}{c|}{Extreme Summer} & \multicolumn{3}{c|}{Seasonal pairs} & \multicolumn{2}{c|}{GreenEarthNet} & \multicolumn{2}{c}{Long horizon (ENS)} \\
+Mode & IID$\uparrow$ & OOD$\uparrow$ & N-MAE$\downarrow$ & DAE$\downarrow$ & N-MAE$\downarrow$ & DHR$\uparrow$ & PDC$\uparrow$ & R$^2$ (ood-t)$\uparrow$ & PDC (ood-s)$\uparrow$ & Extreme$\uparrow$ & Seasonal$\uparrow$ \\
+\midrule
+Forecast mode (Tessera on) & \cellcolor{gray!15}0.329 & \cellcolor{gray!15}0.320 & \cellcolor{gray!15}0.102 & 0.232 & \cellcolor{gray!15}0.082 & 0.760 & 0.587 & \cellcolor{gray!15}0.611 & 0.684 & \cellcolor{gray!15}0.282 & \cellcolor{gray!15}0.263 \\
+Response mode (Tessera off) & 0.328 & 0.318 & 0.105 & \cellcolor{gray!15}0.217 & 0.081 & \cellcolor{gray!15}0.768 & \cellcolor{gray!15}0.584 & 0.569 & \cellcolor{gray!15}0.728 & 0.281 & 0.258 \\
+\bottomrule
+\end{tabular}}
+\end{table*}

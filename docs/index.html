@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fa">
+  <meta name="description" content="EO-JEPA: an action-conditioned latent world model that forecasts Sentinel-2 imagery over months to years under observed weather, with rollout entirely in latent space.">
+  <title>EO-JEPA: Learning Long-Horizon Dynamics of Earth Observation</title>
+  <meta property="og:title" content="EO-JEPA: Learning Long-Horizon Dynamics of Earth Observation">
+  <meta property="og:description" content="A weather-conditioned latent world model for Earth observation forecasting over months to years.">
+  <meta property="og:image" content="assets/figures/fig_arch.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Doto:wght@700;900&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/eojepa.css">
+  <script defer src="js/tiles.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <header class="site-header" data-header>
+    <div class="nav-wrap">
+      <a class="brand" href="#top" aria-label="MBZUAI, back to top">
+        <img src="assets/brand/mbzuai.png" alt="MBZUAI" width="102" height="34">
+      </a>
+      <nav class="site-nav" aria-label="Sections">
+        <a href="#overview">Overview</a>
+        <a href="#demo">Demo</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#findings">Findings</a>
+        <a href="#gallery">Forecasts</a>
+      </nav>
+      <a class="nav-cta" href="#citation">Cite</a>
+    </div>
+  </header>
+
+  <nav class="side-nav" aria-label="Page sections">
+    <a href="#overview"><span class="label">Overview</span></a>
+    <a href="#demo"><span class="label">Demo</span></a>
+    <a href="#method"><span class="label">Method</span></a>
+    <a href="#results"><span class="label">Results</span></a>
+    <a href="#findings"><span class="label">Findings</span></a>
+    <a href="#gallery"><span class="label">Forecasts</span></a>
+    <a href="#citation"><span class="label">Citation</span></a>
+  </nav>
+
+  <main id="top">
+    <!-- Hero ------------------------------------------------------------ -->
+    <section class="hero hero-geo">
+      <div class="hero-bg geo-wall" aria-hidden="true">
+        <div class="wall-track" id="wall"></div>
+        <div class="wall-scrim"></div>
+      </div>
+      <div class="shell hero-inner">
+        <h1 class="title">
+          <span class="title-lead dot-title">EO-JEPA</span>
+          <span class="title-rest">Learning Long-Horizon Dynamics of Earth Observation</span>
+        </h1>
+        <div class="authors">
+          <p>
+            <span>Diaa Addeen Abuhani<sup>1,2</sup></span>
+            <span>Mohamed Atef Abouelhadid<sup>1</sup></span>
+            <span>Muhammad Akhtar Munir<sup>1</sup></span>
+            <span>Hiyam Debary<sup>3</sup></span>
+            <span><a href="https://sites.google.com/view/fahadkhans/home" target="_blank" rel="noopener">Fahad Shahbaz Khan</a><sup>1,4</sup></span>
+            <span><a href="https://salman-h-khan.github.io/" target="_blank" rel="noopener">Salman Khan</a><sup>1,5,*</sup></span>
+          </p>
+        </div>
+        <p class="affils">
+          <span><sup>1</sup>Mohamed Bin Zayed University of Artificial Intelligence</span>
+          <span><sup>2</sup>Massachusetts Institute of Technology</span>
+          <span><sup>3</sup>IBM</span>
+          <span><sup>4</sup>Linköping University, Sweden</span>
+          <span><sup>5</sup>Australian National University</span>
+          <span class="muted"><sup>*</sup>Corresponding author</span>
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" aria-disabled="true" title="arXiv link coming soon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+            Paper (soon)
+          </a>
+          <a class="btn" href="https://github.com/Diaa340/EO-JEPA" target="_blank" rel="noopener">
+            <svg class="solid" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
+            Code
+          </a>
+          <a class="btn" href="https://huggingface.co/Diaa241/EO-JEPA" target="_blank" rel="noopener" title="Model weights on Hugging Face">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>
+            Model
+          </a>
+          <a class="btn" href="#demo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/></svg>
+            Watch the demo
+          </a>
+          <a class="btn" href="#citation">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17h3l2-4V7H5v6h3zM14 17h3l2-4V7h-6v6h3z"/></svg>
+            BibTeX
+          </a>
+        </div>
+        <dl class="stats" id="stats">
+          <div><dt>+4.4</dt><dd>ENS points over the best learned model at 700 days</dd></div>
+          <div><dt>+1.7</dt><dd>ENS points on Extreme Summer (0.271 vs. 0.254)</dd></div>
+          <div><dt>2&times;</dt><dd>EO-WM's correlation with observed year-to-year change</dd></div>
+          <div><dt>25M</dt><dd>trained predictor parameters; the encoders stay frozen</dd></div>
+        </dl>
+        <p class="wall-note">Background: observed Sentinel-2 time-lapses of 45 EarthNet2021 Seasonal-track cubes, 2017–2020; vegetation in green.</p>
+        <a class="scroll-down" href="#overview" aria-label="Scroll to the overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></a>
+      </div>
+    </section>
+
+    <!-- TL;DR and abstract ---------------------------------------------- -->
+    <section class="section section-abstract" id="overview">
+      <div class="shell">
+        <div class="abstract">
+          <div class="tldr"><span class="tldr-label">TL;DR</span><p>EO-JEPA forecasts Sentinel-2 imagery as an action-conditioned latent world model: weather is the action, the land surface is a latent state, and the rollout never returns to pixels. It sets the best ENS among learned models on Extreme Summer and the 200- and 700-day EarthNet2021 tracks, and doubles the correlation with observed year-to-year vegetation change.</p></div>
+          <p class="kicker">Abstract</p>
+          <p class="abstract-text">Forecasting land-surface responses to weather over months to years remains challenging, particularly during droughts and heat extremes. <strong>Pixel-space models devote capacity to unpredictable visual variations, such as clouds and atmospheric noise, and often drift towards typical seasonal patterns during long autoregressive rollouts.</strong> We introduce EO-JEPA, which formulates Earth observation forecasting as action-conditioned latent world modeling, representing the land surface as a latent state and meteorology as an exogenous conditioning signal. Predictions evolve entirely in latent space, with pixels decoded only at the output. EO-JEPA achieves the highest EarthNetScore among learned models on Extreme Summer and the 200- and 700-day EarthNet2021 tracks, improving by 1.7, 0.8 and 4.4 points, respectively. It also doubles the correlation between predicted and observed inter-annual vegetation changes under contrasting weather. Our work establishes latent-state rollout as a practical alternative to pixel-space autoregression for forecasting weather-dependent land-surface dynamics over extended horizons.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Demo video (code/paper/make_demo_video.py) ------------------- -->
+    <section class="section section-demo" id="demo">
+      <div class="shell">
+        <div class="section-head">
+          <div class="kicker">Demo</div>
+          <h2>EO-JEPA in one minute</h2>
+          <p class="lede">The idea, the architecture, and one real cube forecast 700 days ahead from a single observed year, with only the weather as input after that.</p>
+        </div>
+        <figure class="panel demo">
+          <video controls playsinline preload="metadata" poster="assets/demo/eo_jepa_demo_poster.jpg" width="1280" height="720">
+            <source src="assets/demo/eo_jepa_demo.mp4" type="video/mp4">
+            Your browser cannot play this video; <a href="assets/demo/eo_jepa_demo.mp4">download it (MP4)</a>.
+          </video>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Method ---------------------------------------------------------- -->
+    <section class="section" id="method">
+      <div class="shell">
+        <div class="section-head">
+          <div class="kicker">Method</div>
+          <h2>Weather as the action, the land surface as the state</h2>
+          <p class="lede">Frozen encoders define the state, a learned encoder turns daily meteorology into actions, and a block-causal predictor learns the dynamics. Pixels are rendered only at the output, so reconstruction errors never enter the rollout.</p>
+        </div>
+        <div class="seg fig-tabs" role="tablist" aria-label="Figure">
+          <button type="button" role="tab" id="tab-arch" aria-controls="fig-arch" aria-selected="true">Architecture</button>
+          <button type="button" role="tab" id="tab-hook" aria-controls="fig-hook" aria-selected="false">EO-JEPA at a glance</button>
+        </div>
+        <figure class="panel figure" id="fig-arch" role="tabpanel" aria-labelledby="tab-arch">
+          <img src="assets/figures/fig_arch.png" alt="EO-JEPA architecture: Sentinel-2 context frames pass through frozen DOFA and EO-VAE encoders, ERA5-Land weather through a trained encoder, prior-year Tessera embeddings through a context projection; a block-causal predictor with heads for both streams rolls the state forward; an EO-VAE decoder renders the forecast; long horizons chain 100-day chunks." width="2816" height="1080">
+          <figcaption><strong>EO-JEPA overview.</strong> Two frozen encoders <i>E</i> map each 10-day Sentinel-2 step to semantic tokens <i>z<sub>k</sub></i> (DOFA) and decodable tokens <i>v<sub>k</sub></i> (EO-VAE). A trained encoder <i>g<sub>φ</sub></i> turns daily ERA5-Land weather into actions <i>a<sub>k</sub></i>, and <i>f<sub>c</sub></i> projects prior-year Tessera embeddings into context tokens <i>c</i>. The block-causal predictor <i>f<sub>θ</sub></i> (V-JEPA 2-AC architecture) predicts the next state <i>ŝ<sub>k+1</sub></i>; cloudy patches become a <code>[CLD]</code> token. Only <i>v̂</i> is decoded. Long horizons chain 100-day chunks, each initialized from the previous chunk's predicted states.</figcaption>
+        </figure>
+        <figure class="panel figure" id="fig-hook" role="tabpanel" aria-labelledby="tab-hook" hidden>
+          <img src="assets/figures/fig_hook.png" alt="Seasonal pair-difference correlation against Extreme Summer ENS for EO-JEPA and published models; EO-JEPA is at the top right." width="1300" height="940" loading="lazy" style="max-width: 720px; display: block; margin: 0 auto;">
+          <figcaption><strong>Weather response and extreme-event skill.</strong> EO-JEPA reaches twice the pair-difference correlation (PDC) of prior models on the Seasonal benchmark and the highest ENS on Extreme Summer. Bubble area: direction hit rate (DHR).</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Results --------------------------------------------------------- -->
+    <section class="section" id="results">
+      <div class="shell">
+        <div class="section-head">
+          <div class="kicker">Results</div>
+          <h2>Long horizons, extremes and the weather response</h2>
+          <p class="lede">Official EarthNetScore (ENS) on EarthNet2021 and the EO-WM benchmarks. EO-JEPA: seed 0, aligned decoder; published results as reported.</p>
+        </div>
+        <div class="seg fig-tabs" role="tablist" aria-label="Results table">
+          <button type="button" role="tab" id="tab-long" aria-controls="tbl-long" aria-selected="true">Long horizon</button>
+          <button type="button" role="tab" id="tab-eowm" aria-controls="tbl-eowm" aria-selected="false">Extremes and weather response</button>
+          <button type="button" role="tab" id="tab-en21" aria-controls="tbl-en21" aria-selected="false">100-day tracks</button>
+        </div>
+
+        <div class="panel" id="tbl-long" role="tabpanel" aria-labelledby="tab-long">
+          <div class="results-wrap">
+            <table class="score-table">
+              <thead><tr><th>Model</th><th>Extreme<small>200 days, ENS ↑</small></th><th>Seasonal<small>700 days, ENS ↑</small></th></tr></thead>
+              <tbody>
+                <tr><td>Channel-U-Net</td><td>0.236</td><td>0.196</td></tr>
+                <tr><td>Arcon</td><td>0.222</td><td>0.159</td></tr>
+                <tr><td>ConvLSTM (Diaconu et al.)</td><td>0.214</td><td>0.219</td></tr>
+                <tr><td>SGConvLSTM</td><td>0.274</td><td>0.216</td></tr>
+                <tr><td>SGEDConvLSTM</td><td>0.260</td><td>0.179</td></tr>
+                <tr class="ours"><td>EO-JEPA (ours)</td><td>0.282</td><td>0.263</td></tr>
+                <tr class="ref"><td>Context-mean persistence (not ranked)</td><td>0.194</td><td>0.268</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note" style="padding: 0 16px 14px;">Raw chunked rollout of 100-day chunks, no blending; three seeds: 0.282 ± 0.002 and 0.262 ± 0.001. At 700 days EO-JEPA exceeds context-mean persistence on value, trend and distribution, and trails it on SSIM.</p>
+        </div>
+
+        <div class="panel" id="tbl-eowm" role="tabpanel" aria-labelledby="tab-eowm" hidden>
+          <div class="results-wrap">
+            <table class="score-table">
+              <thead><tr><th>Model</th><th>Extreme Summer<small>ENS ↑</small></th><th>Seasonal<small>ENS ↑</small></th><th>DHR<small>direction hit rate ↑</small></th><th>PDC<small>pair-difference corr. ↑</small></th><th>DRR<small>best at 1</small></th></tr></thead>
+              <tbody>
+                <tr class="grp"><td colspan="6">Deterministic</td></tr>
+                <tr><td>SimVP</td><td>0.118</td><td>0.210</td><td>0.494</td><td>0.161</td><td>1.447</td></tr>
+                <tr><td>PhyDNet</td><td>0.116</td><td>0.063</td><td>0.505</td><td>0.036</td><td>1.528</td></tr>
+                <tr><td>PredRNN v2</td><td>0.143</td><td>0.187</td><td>0.505</td><td>0.123</td><td>0.396</td></tr>
+                <tr><td>TAU</td><td>0.135</td><td>0.173</td><td>0.495</td><td>0.139</td><td>0.518</td></tr>
+                <tr><td>Earthformer</td><td>0.254</td><td>0.288</td><td>0.555</td><td>0.181</td><td>0.630</td></tr>
+                <tr class="grp"><td colspan="6">Generative</td></tr>
+                <tr><td>Wan2.1-Fun-InP</td><td>0.203</td><td>0.254</td><td>0.605</td><td>0.281</td><td>0.707</td></tr>
+                <tr><td>Latte</td><td>0.148</td><td>0.205</td><td>0.561</td><td>0.188</td><td>1.402</td></tr>
+                <tr><td>EO-WM</td><td>0.254</td><td>0.302</td><td>0.652</td><td>0.294</td><td>0.693</td></tr>
+                <tr class="grp"><td colspan="6">Latent world model</td></tr>
+                <tr class="ours"><td>EO-JEPA (ours)</td><td>0.271</td><td>0.317</td><td>0.760</td><td>0.587</td><td>0.777</td></tr>
+                <tr class="ref"><td>Persistence (not ranked)</td><td>0.129</td><td>0.277</td><td>0.536</td><td>0.216</td><td>0.651</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note" style="padding: 0 16px 14px;">Baselines as reported by EO-WM. Three seeds: Extreme Summer ENS 0.272 ± 0.001, DHR 0.756 ± 0.008, PDC 0.594 ± 0.014.</p>
+        </div>
+
+        <div class="panel" id="tbl-en21" role="tabpanel" aria-labelledby="tab-en21" hidden>
+          <div class="results-wrap">
+            <table class="score-table">
+              <thead><tr><th>Model</th><th>IID<small>ENS ↑</small></th><th>OOD<small>ENS ↑</small></th></tr></thead>
+              <tbody>
+                <tr><td>Arcon</td><td>0.280</td><td>0.266</td></tr>
+                <tr><td>Channel-U-Net</td><td>0.290</td><td>0.285</td></tr>
+                <tr><td>EO-WM (released weights, run by us)</td><td>0.317</td><td>0.307</td></tr>
+                <tr><td>ConvLSTM</td><td>0.327</td><td>0.320</td></tr>
+                <tr><td>Earthformer</td><td class="best">0.343</td><td class="best">0.325</td></tr>
+                <tr class="ours"><td>EO-JEPA (ours)</td><td>0.329</td><td>0.320</td></tr>
+                <tr class="ref"><td>Persistence (not ranked)</td><td>0.271</td><td>0.265</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note" style="padding: 0 16px 14px;">10 context → 20 target frames (100 days). At this horizon EO-JEPA remains below Earthformer; three seeds: IID 0.330 ± 0.001, OOD 0.321 ± 0.001.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Findings -------------------------------------------------------- -->
+    <section class="section" id="findings">
+      <div class="shell">
+        <div class="section-head">
+          <div class="kicker">Findings</div>
+          <h2>What makes long rollouts work</h2>
+        </div>
+        <div class="findings">
+          <article class="panel finding">
+            <span class="rq-num">01</span>
+            <h3>Does forecasting in latent space help over long horizons?</h3>
+            <div class="big"><span class="num">0.263 <small>vs</small> 0.199</span><span class="cap">700-day ENS: latent rollout against a pixel round trip at every step</span></div>
+            <p>Rolling out in latent space keeps 100-day chunks stable for two seasonal cycles; decoding and re-encoding at every step accumulates error.</p>
+            <button type="button" class="more-btn" aria-expanded="false">Details</button>
+            <ul class="more-list" hidden>
+              <li>+4.4 ENS points over ConvLSTM, the strongest learned model, at 700 days; +0.8 over SGConvLSTM at 200 days.</li>
+              <li>Mean NDVI trajectory deviation of 0.023 (200 days) and 0.017 (700 days); the error stabilizes after the first year.</li>
+              <li>The pixel round trip also drifts high by 0.05 to 0.06 NDVI.</li>
+            </ul>
+          </article>
+          <article class="panel finding">
+            <span class="rq-num">02</span>
+            <h3>Does the model actually respond to the weather?</h3>
+            <div class="big"><span class="num">0.587 <small>vs</small> 0.294</span><span class="cap">pair-difference correlation: EO-JEPA against EO-WM</span></div>
+            <p>Withholding or shuffling the weather removes much of EO-JEPA's year-to-year response, while barely changing EO-WM, whose response comes from its context frames.</p>
+            <button type="button" class="more-btn" aria-expanded="false">Details</button>
+            <ul class="more-list" hidden>
+              <li>PDC 0.587 → 0.432 with the weather withheld, 0.255 with the weather of another location.</li>
+              <li>The EarthNet2021 IID score moves by less than a point (0.329 → 0.321): accuracy alone hides the loss.</li>
+              <li>The same controls change EO-WM's PDC by at most 0.020.</li>
+            </ul>
+          </article>
+          <article class="panel finding">
+            <span class="rq-num">03</span>
+            <h3>How well are summer extremes captured?</h3>
+            <div class="big"><span class="num">0.271 <small>vs</small> 0.254</span><span class="cap">Extreme Summer ENS: EO-JEPA against EO-WM and Earthformer</span></div>
+            <p>The lowest pixel and NDVI errors, and the lowest trough-NDVI error in every severity tier; the largest drops are still underestimated.</p>
+            <button type="button" class="more-btn" aria-expanded="false">Details</button>
+            <ul class="more-list" hidden>
+              <li>Drop-amplitude error 0.163 vs. 0.218 for the best baseline on low-severity extremes.</li>
+              <li>On mid- and high-severity events EO-WM has the lower drop-amplitude error (0.243 and 0.237 vs. 0.263 and 0.270).</li>
+              <li>Aligned on the observed trough, EO-JEPA follows the decline and recovery more closely than EO-WM in all three tiers.</li>
+            </ul>
+          </article>
+          <article class="panel finding">
+            <span class="rq-num">04</span>
+            <h3>Which components matter?</h3>
+            <div class="big"><span class="num">−8.6</span><span class="cap">Extreme Summer ENS points without spatial and temporal mixing</span></div>
+            <p>Joint spatiotemporal reasoning and training on the model's own predictions matter most; the pretrained V-JEPA 2 weights do not.</p>
+            <button type="button" class="more-btn" aria-expanded="false">Details</button>
+            <ul class="more-list" hidden>
+              <li>Teacher forcing only: −1.6 on Extreme Summer, −1.5 at 200 days and −0.8 at 700 days.</li>
+              <li>Removing the DOFA stream reduces Extreme Summer ENS by 0.4 and PDC by 0.033.</li>
+              <li>Random initialization matches V-JEPA 2 initialization in accuracy.</li>
+            </ul>
+          </article>
+        </div>
+        <p class="paper-cta">Forecasts use the observed ERA5-Land weather of the forecast period, as in the EarthNet protocol: they measure how the land surface follows known weather, not operational forecast skill.</p>
+      </div>
+    </section>
+
+    <!-- Forecasts ------------------------------------------------------- -->
+    <section class="section" id="gallery">
+      <div class="shell">
+        <div class="section-head">
+          <div class="kicker">Forecasts</div>
+          <h2>From one drought to two seasonal cycles</h2>
+        </div>
+        <div class="seg fig-tabs" role="tablist" aria-label="Forecast figure">
+          <button type="button" role="tab" id="tab-lead" aria-controls="fig-lead" aria-selected="true">Lead time</button>
+          <button type="button" role="tab" id="tab-qual" aria-controls="fig-qual" aria-selected="false">One cube, 700 days</button>
+          <button type="button" role="tab" id="tab-traj" aria-controls="fig-traj" aria-selected="false">Summer extremes</button>
+        </div>
+        <figure class="panel figure" id="fig-lead" role="tabpanel" aria-labelledby="tab-lead">
+          <img src="assets/figures/fig_lead.png" alt="Mean NDVI and NDVI error against lead time on the 200-day Extreme and 700-day Seasonal tracks for EO-JEPA, published models and persistence." width="2653" height="1020" loading="lazy">
+          <figcaption><strong>Forecasts across successive 100-day chunks.</strong> Each chunk is conditioned only on the previous chunk's predictions. EO-JEPA follows the observed mean NDVI through the 2018 drought and across both seasonal cycles, while the published models drift.</figcaption>
+        </figure>
+        <figure class="panel figure" id="fig-qual" role="tabpanel" aria-labelledby="tab-qual" hidden>
+          <img src="assets/figures/fig_qual.png" alt="NDVI maps of a Seasonal-track cube at six dates from July 2018 to April 2020, observed and forecast, with the cube's mean NDVI over the target period." width="2592" height="954" loading="lazy">
+          <figcaption><strong>One cube over 700 days.</strong> NDVI maps of a Seasonal-track cube (tile 33TWN) at six cloud-free dates from July 2018 to April 2020, and its mean NDVI over the full target period.</figcaption>
+        </figure>
+        <figure class="panel figure" id="fig-traj" role="tabpanel" aria-labelledby="tab-traj" hidden>
+          <img src="assets/figures/fig_extreme_traj.png" alt="Mean NDVI on Extreme Summer aligned on the trough frame, for three severity tiers, for observations, EO-JEPA, EO-WM and persistence." width="2348" height="758" loading="lazy">
+          <figcaption><strong>Vegetation through summer extremes.</strong> Mean NDVI on Extreme Summer, aligned on each window's trough, for the three severity tiers (480 windows each).</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Citation -------------------------------------------------------- -->
+    <section class="section" id="citation">
+      <div class="shell">
+        <div class="section-head">
+          <div class="kicker">Citation</div>
+          <h2>BibTeX</h2>
+        </div>
+        <div class="panel bib">
+          <button type="button" class="copy" id="copy-bib">Copy</button>
+<pre id="bibtex">@article{abuhani2026eojepa,
+  title   = {{EO-JEPA}: Learning Long-Horizon Dynamics of {Earth} Observation},
+  author  = {Abuhani, Diaa Addeen and Abouelhadid, Mohamed Atef and
+             Munir, Muhammad Akhtar and Debary, Hiyam and
+             Khan, Fahad Shahbaz and Khan, Salman},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <img src="assets/brand/mbzuai.png" alt="MBZUAI" width="90" height="30">
+      <p>Mohamed bin Zayed University of Artificial Intelligence · MIT · IBM · Linköping University · Australian National University</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#results">Results</a>
+        <a href="#findings">Findings</a>
+        <a href="#citation">Citation</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

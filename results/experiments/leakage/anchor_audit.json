@@ -1,0 +1,61 @@
+{
+ "iid_test_split": {
+  "n_queries": 4219,
+  "frac_queries_with_any_anchor": 0.10997866793078928,
+  "frac_frames_with_anchor": 0.06586078849648416,
+  "frac_target_frames_with_anchor": 0.06785968238919175,
+  "n_anchored_frames": 8336,
+  "frac_anchors_same_ground": 1.0,
+  "frac_anchors_later_than_query_frame": 0.0,
+  "frac_anchors_after_window_start": 0.0,
+  "frac_anchors_after_last_context_frame": 0.0,
+  "frac_anchored_queries_from_later_year": 0.0,
+  "median_gap_days": 365.0,
+  "min_gap_days": 350
+ },
+ "ood_test_split": {
+  "n_queries": 4214,
+  "frac_queries_with_any_anchor": 0.0,
+  "frac_frames_with_anchor": 0.0,
+  "frac_target_frames_with_anchor": 0.0,
+  "n_anchored_frames": 0,
+  "frac_anchors_same_ground": 0.0,
+  "frac_anchors_later_than_query_frame": 0.0,
+  "frac_anchors_after_window_start": 0.0,
+  "frac_anchors_after_last_context_frame": 0.0,
+  "frac_anchored_queries_from_later_year": 0.0,
+  "median_gap_days": null,
+  "min_gap_days": null
+ },
+ "extreme_windows": {
+  "n_queries": 1440,
+  "frac_queries_with_any_anchor": 0.0,
+  "frac_frames_with_anchor": 0.0,
+  "frac_target_frames_with_anchor": 0.0,
+  "n_anchored_frames": 0,
+  "frac_anchors_same_ground": 0.0,
+  "frac_anchors_later_than_query_frame": 0.0,
+  "frac_anchors_after_window_start": 0.0,
+  "frac_anchors_after_last_context_frame": 0.0,
+  "frac_anchored_queries_from_later_year": 0.0,
+  "median_gap_days": null,
+  "min_gap_days": null
+ },
+ "seasonal_windows": {
+  "n_queries": 818,
+  "frac_queries_with_any_anchor": 0.0,
+  "frac_frames_with_anchor": 0.0,
+  "frac_target_frames_with_anchor": 0.0,
+  "n_anchored_frames": 0,
+  "frac_anchors_same_ground": 0.0,
+  "frac_anchors_later_than_query_frame": 0.0,
+  "frac_anchors_after_window_start": 0.0,
+  "frac_anchors_after_last_context_frame": 0.0,
+  "frac_anchored_queries_from_later_year": 0.0,
+  "median_gap_days": null,
+  "min_gap_days": null,
+  "frac_anchored_frames_in_pair_partner_window": 0.0,
+  "frac_anchored_windows_with_anchor_in_partner_window": 0.0,
+  "frac_anchored_windows_whose_anchor_cube_overlaps_partner_window": 0.0
+ }
+}

@@ -1,0 +1,39 @@
+\begin{table*}[t]
+\centering
+\caption{\textbf{EarthNet2021 IID and OOD test tracks} (official EarthNetScore, toolkit v0.3.11). Baselines from the
+EarthNet2021 paper; $^\dagger$ConvLSTM scores as reported in the literature (source to be cited). One deterministic forecast per cube. Gap:
+oracle-normalised ENS, $(\mathrm{ENS}-\mathrm{ENS}_\mathrm{pers})/(\mathrm{ENS}_\mathrm{oracle}-\mathrm{ENS}_\mathrm{pers})$,
+with the oracle being the same trained read-out applied to the true future latents. $^\ddagger$Hybrid: pixels come from
+the frozen EO-VAE decoder (no trained read-out); its oracle (EO-VAE reconstruction of the true frames, which also
+reproduces cloud-contaminated frames) is not an upper bound on ENS (EMD below the forecast's), so Gap is not reported.
+Persistence rows are not ranked. Bold: best; underline: second best.}
+\label{tab:en21}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{l|cccccc|cccccc}
+\toprule
+\multirow{2}{*}{Model} & \multicolumn{6}{c|}{IID} & \multicolumn{6}{c}{OOD} \\
+ & ENS$\uparrow$ & MAD$\uparrow$ & OLS$\uparrow$ & EMD$\uparrow$ & SSIM$\uparrow$ & Gap$\uparrow$ & ENS$\uparrow$ & MAD$\uparrow$ & OLS$\uparrow$ & EMD$\uparrow$ & SSIM$\uparrow$ & Gap$\uparrow$ \\
+\midrule
+Arcon                                               & 0.2803 & 0.2414 & 0.3216 & 0.2258 & 0.3863 & -- & 0.2655 & 0.2314 & 0.3088 & 0.2177 & 0.3432 & -- \\
+Channel-U-Net                                       & 0.2902 & 0.2482 & \underline{0.3381} & 0.2336 & 0.3973 & -- & 0.2854 & 0.2402 & \underline{0.3390} & 0.2371 & 0.3721 & -- \\
+ConvLSTM$^\dagger$                                  & \textbf{0.3266} & \textbf{0.2638} & \textbf{0.3513} & \textbf{0.2623} & \textbf{0.5565} & -- & \textbf{0.3204} & \textbf{0.2541} & \textbf{0.3522} & \textbf{0.2660} & \textbf{0.5125} & -- \\
+\midrule
+\multicolumn{13}{l}{\textit{Latent World Models (Ours)}} \\
+EO-JEPA (joint, hand-made weather)                  & 0.2918 & 0.2497 & 0.3307 & 0.2382 & 0.4031 & 0.894 & 0.2799 & 0.2368 & 0.3274 & 0.2365 & 0.3589 & 0.629 \\
+EO-JEPA-AC, hand-made weather                       & 0.2904 & 0.2483 & 0.3305 & 0.2379 & 0.3975 & \underline{1.016} & 0.2782 & 0.2343 & 0.3274 & 0.2377 & 0.3508 & 0.650 \\
+EO-JEPA-AC, learned meteo (E-OBS)                   & 0.2914 & 0.2490 & 0.3307 & 0.2388 & 0.4000 & \textbf{1.033} & 0.2814 & 0.2368 & 0.3288 & 0.2405 & 0.3579 & 0.799 \\
+EO-JEPA-AC, learned meteo + ERA5-Land               & 0.2910 & 0.2489 & 0.3303 & 0.2383 & 0.3995 & 0.981 & 0.2817 & 0.2372 & 0.3293 & 0.2404 & 0.3586 & 0.784 \\
+EO-JEPA-AC, learned meteo, DOFA                     & 0.2927 & 0.2496 & 0.3338 & 0.2388 & 0.4035 & 0.902 & 0.2855 & 0.2403 & 0.3342 & 0.2408 & 0.3701 & \underline{0.814} \\
+EO-JEPA-AC, learned meteo, DOFA + EN21 MAE          & 0.2914 & 0.2488 & 0.3325 & 0.2381 & 0.3999 & 0.866 & 0.2845 & 0.2399 & 0.3320 & 0.2406 & 0.3672 & 0.803 \\
+EO-JEPA-AC, learned meteo + Tessera, DOFA           & 0.2935 & 0.2500 & 0.3343 & 0.2398 & 0.4051 & 0.931 & 0.2869 & 0.2410 & 0.3351 & 0.2429 & 0.3716 & \textbf{0.862} \\
+\cdashline{1-13}
+EO-JEPA-AC hybrid (EO-VAE target), $w{=}1$$^\ddagger$& \underline{0.3034} & \underline{0.2518} & 0.3367 & \underline{0.2439} & \underline{0.4665} & -- & \underline{0.2965} & \underline{0.2420} & 0.3361 & \underline{0.2451} & \underline{0.4340} & -- \\
+\midrule
+\textcolor{gray}{Persistence, EarthNet2021 (context mean)} & \textcolor{gray}{0.2625} & \textcolor{gray}{0.2315} & \textcolor{gray}{0.3239} & \textcolor{gray}{0.2099} & \textcolor{gray}{0.3265} & \textcolor{gray}{--}
+ & \textcolor{gray}{0.2587} & \textcolor{gray}{0.2248} & \textcolor{gray}{0.3236} & \textcolor{gray}{0.2123} & \textcolor{gray}{0.3112} & \textcolor{gray}{--} \\
+\textcolor{gray}{Persistence, ours (last cloud-free pixel)} & \textcolor{gray}{0.2708} & \textcolor{gray}{0.2360} & \textcolor{gray}{0.3239} & \textcolor{gray}{0.2213} & \textcolor{gray}{0.3419} & \textcolor{gray}{0.000}
+ & \textcolor{gray}{0.2649} & \textcolor{gray}{0.2279} & \textcolor{gray}{0.3236} & \textcolor{gray}{0.2234} & \textcolor{gray}{0.3177} & \textcolor{gray}{0.000} \\
+\bottomrule
+\end{tabular}}
+\end{table*}

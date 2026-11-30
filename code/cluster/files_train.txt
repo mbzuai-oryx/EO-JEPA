@@ -1,0 +1,7 @@
+stats/weather_train.npz
+era5land/full/train.npy
+era5land/full/train_names.npy
+tessera/tessera_train_y-1.npz
+vae_latents/ft/train.npy
+vae_latents/ft/train_names.npy
+data/earthnet2021/train/

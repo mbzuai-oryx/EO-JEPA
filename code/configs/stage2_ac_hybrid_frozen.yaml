@@ -1,0 +1,52 @@
+# Stage 2-AC, model A-hybrid (frozen DOFA): DOFA multi-layer latent in + fine-tuned EO-VAE tokens predicted alongside (decoded to pixels by the EO-VAE decoder, no read-out training), ERA5 action, Tessera land context. Previously: model A (latent per the oracle diagnostic: DOFA blocks 4/8/12 concatenated, frame pairs cloud-weighted; rollout curriculum 2 -> 3 -> 4 passes): DOFA encoder fine-tuned with an EMA target (last 4 blocks), ERA5-Land-only meteorological action (15 daily channels, 90 antecedent days, global source, no E-OBS), state = date + location
+data:
+  root: /nfs-stor/diaa.abuhani/eojepa/data/earthnet2021
+  stats: /nfs-stor/diaa.abuhani/eojepa/stats/stats.npz
+  weather: /nfs-stor/diaa.abuhani/eojepa/stats/weather_train.npz
+
+  meso: true                # raw daily field: 90 antecedent + 150 days, 15 ERA5-Land channels, 40 x 40
+  era5land: /nfs-stor/diaa.abuhani/eojepa/era5land/full   # ERA5-only 15-channel action
+  tessera: /nfs-stor/diaa.abuhani/eojepa/tessera/tessera_train_y-1.npz   # Tessera v1 land context, year before the cube (no leakage)
+  vae_latents: /nfs-stor/diaa.abuhani/eojepa/vae_latents/ft   # fine-tuned EO-VAE tokens per frame (scripts/encode_vae_latents.py)
+  val_frac: 0.02
+  workers: 10
+  val_workers: 4
+model:
+  stage1_ckpt: /nfs-stor/diaa.abuhani/eojepa/runs/stage1/best.pt
+  encoder: dofa
+  dofa_ckpt: /nfs-stor/diaa.abuhani/eojepa/weights/dofa/DOFA_ViT_base_e100.pth
+  layers: [3, 7, 11]        # concatenated block outputs (2304-d tokens): finer detail than the last layer alone
+  frame_agg: cloud          # frame pair per step averaged with per-token cloud-free weights
+  enc_finetune_blocks: 0    # DOFA frozen: EMA fine-tuning drifted to cos 0.31 and flattened the latent over time (run stage2_ac_hybrid, 13k steps)
+  ema_start: 0.998          # EMA momentum ramps 0.998 -> 1.0 (V-JEPA)
+  cond: meteo_tessera       # ERA5 action + 256 Tessera land tokens (best downstream variant so far), dropped independently
+  vae_dim: 128              # hybrid: predict the 2 frames' EO-VAE tokens (2 x 128 per grid cell) of every step
+  meso_vars: 15             # t2m mean/min/max, vpd mean/max, ssrd, tp, evap, sp, wind, swe, soil water 1-4
+  meso_hist_days: 90
+  p_drop: 0.15              # meteo action tokens -> null, per clip (Tessera prefix: independently, same rate)
+  use_location: false       # state = date only: Tessera (land) + DEM (terrain) carry the place; no raw lat/lon to memorise
+  p_drop_static: 0.15       # DEM embedding and date token each dropped per clip, so every input can be ablated at evaluation
+  latent: laplace
+  grad_ckpt: true
+loss:
+  token_valid_frac: 0.5
+  latent_weight: 0.5
+  rollout_passes: [2, 3, 4] # teacher forcing + 1, 2, 3 rollout passes over thirds of training
+  vae_weight: 1.0           # L1 on EO-VAE tokens (cloud-free frames), teacher forcing + rollout
+optim:
+  batch_size: 8
+  lr: 1.0e-4                # pretrained V-JEPA 2 predictor weights
+  new_lr_scale: 3.0         # conditioning embeddings, [CLD], DEM, Laplace head, new projections
+  enc_lr_scale: 0.1         # fine-tuned DOFA blocks: 1e-5
+  final_lr: 1.0e-6
+  wd: 0.04
+  warmup: 1000
+  total_steps: 30000
+  clip: 1.0
+run:
+  dir: /nfs-stor/diaa.abuhani/eojepa/runs/stage2_ac_hybrid_frozen
+  seed: 0
+  log_every: 50
+  val_every: 1000
+  val_batches: 0
+  budget_h: 23.5

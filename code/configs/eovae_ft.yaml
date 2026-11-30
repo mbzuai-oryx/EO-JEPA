@@ -1,0 +1,28 @@
+# Fine-tune EO-VAE on EarthNet2021 R,G,B,NIR frames (train_eovae.py): fix the red/NIR calibration so the latent can
+# be a decodable forecast target. Starts from the released nilsleh/eo-vae weights.
+data:
+  root: /nfs-stor/diaa.abuhani/eojepa/data/earthnet2021
+  val_frac: 0.02
+  workers: 12
+  n_val: 480                # held-out clear frames (fixed set)
+loss:
+  ndvi_weight: 1.0          # L1 on NDVI of vegetated valid pixels
+  kl_weight: 1.0e-5         # KL per pixel (keeps the posterior close to EO-VAE's)
+  latent_noise_p: 0.5       # decoder robustness to imperfect (predicted) latents
+  noise_tau: 0.2
+optim:
+  batch_size: 8             # x accum 2 = 16 frames per step (16 at once runs out of memory on a 40 GB A100)
+  accum: 2
+  lr: 2.0e-5                # decoder
+  enc_lr_scale: 0.5         # encoder at 1e-5
+  final_lr: 1.0e-7
+  wd: 0.0
+  warmup: 500
+  total_steps: 20000
+  clip: 1.0
+run:
+  dir: /nfs-stor/diaa.abuhani/eojepa/runs/eovae_ft
+  seed: 0
+  log_every: 50
+  val_every: 1000
+  budget_h: 11.5

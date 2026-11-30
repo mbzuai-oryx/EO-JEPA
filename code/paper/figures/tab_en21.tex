@@ -1,0 +1,27 @@
+\begin{table*}[t]
+\centering
+\caption{\textbf{EarthNet2021 IID and OOD test tracks.} Official EarthNetScore and sub-scores (toolkit v0.3.11; 10 context $\rightarrow$ 20 target frames). Published rows as reported (EarthNet2021; Diaconu et al.\ 2022, $^\dagger$; Earthformer, Gao et al.\ 2022). Our single-model rows are seed 0; over 3 training seeds the aligned model scores IID $0.330 \pm 0.001$, OOD $0.321 \pm 0.001$; the ensemble row averages the 3 seeds' forecasts. Bold: best; underline: second best; gray rows are not ranked.}
+\label{tab:en21}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{l|ccccc|ccccc}
+\toprule
+\multirow{2}{*}{Model} & \multicolumn{5}{c|}{IID test} & \multicolumn{5}{c}{OOD test} \\
+ & ENS$\uparrow$ & MAD$\uparrow$ & OLS$\uparrow$ & EMD$\uparrow$ & SSIM$\uparrow$ & ENS$\uparrow$ & MAD$\uparrow$ & OLS$\uparrow$ & EMD$\uparrow$ & SSIM$\uparrow$ \\
+\midrule
+\multicolumn{11}{l}{\textit{Published}} \\
+Arcon & 0.280 & 0.241 & 0.322 & 0.226 & 0.386 & 0.266 & 0.231 & 0.309 & 0.218 & 0.343 \\
+Channel-U-Net & 0.290 & 0.248 & 0.338 & 0.234 & 0.397 & 0.285 & 0.240 & 0.339 & 0.237 & 0.372 \\
+ConvLSTM$^\dagger$ & 0.327 & 0.264 & 0.351 & 0.262 & 0.556 & 0.320 & 0.254 & 0.352 & 0.266 & 0.512 \\
+Earthformer & \textbf{0.343} & \textbf{0.275} & \textbf{0.362} & \textbf{0.270} & \textbf{0.635} & \textbf{0.325} & 0.254 & \textbf{0.358} & \textbf{0.273} & \textbf{0.527} \\
+\midrule
+\multicolumn{11}{l}{\textit{Latent world models (ours)}} \\
+EO-JEPA-AC, frozen decoder & 0.303 & 0.252 & 0.337 & 0.244 & 0.466 & 0.296 & 0.242 & 0.336 & 0.245 & 0.434 \\
+\textbf{EO-JEPA-AC, aligned decoder} & 0.329 & 0.267 & 0.354 & 0.265 & 0.558 & 0.320 & \underline{0.255} & 0.353 & 0.266 & 0.506 \\
+\quad response mode (Tessera off) & 0.328 & 0.266 & 0.352 & 0.263 & 0.554 & 0.318 & 0.254 & 0.351 & 0.264 & 0.501 \\
+\quad mean of 3 seeds (ensemble) & \underline{0.332} & \underline{0.268} & \underline{0.356} & \underline{0.266} & \underline{0.568} & \underline{0.323} & \textbf{0.257} & \underline{0.356} & \underline{0.267} & \underline{0.517} \\
+\midrule
+\textcolor{gray}{Persistence} & \textcolor{gray}{0.271} & \textcolor{gray}{0.236} & \textcolor{gray}{0.324} & \textcolor{gray}{0.221} & \textcolor{gray}{0.342} & \textcolor{gray}{0.265} & \textcolor{gray}{0.228} & \textcolor{gray}{0.324} & \textcolor{gray}{0.223} & \textcolor{gray}{0.318} \\
+\bottomrule
+\end{tabular}}
+\end{table*}

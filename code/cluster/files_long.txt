@@ -1,0 +1,8 @@
+era5land/full/extreme_long_windows.npy
+era5land/full/extreme_long_windows_names.npy
+era5land/full/seasonal_long_windows.npy
+era5land/full/seasonal_long_windows_names.npy
+tessera/tessera_extreme_long_windows_y-1.npz
+tessera/tessera_seasonal_long_windows_y-1.npz
+data/earthnet2021/extreme_test_split/
+data/earthnet2021/seasonal_test_split/

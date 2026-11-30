@@ -1,0 +1,43 @@
+# Stage 2-AC, model A: DOFA encoder fine-tuned with an EMA target (last 4 blocks), ERA5-Land-only meteorological action (15 daily channels, 90 antecedent days, global source, no E-OBS), state = date + location
+data:
+  root: /nfs-stor/diaa.abuhani/eojepa/data/earthnet2021
+  stats: /nfs-stor/diaa.abuhani/eojepa/stats/stats.npz
+  weather: /nfs-stor/diaa.abuhani/eojepa/stats/weather_train.npz
+
+  meso: true                # raw daily field: 90 antecedent + 150 days, 15 ERA5-Land channels, 40 x 40
+  era5land: /nfs-stor/diaa.abuhani/eojepa/era5land/full   # ERA5-only 15-channel action
+  val_frac: 0.02
+  workers: 10
+  val_workers: 4
+model:
+  stage1_ckpt: /nfs-stor/diaa.abuhani/eojepa/runs/stage1/best.pt
+  encoder: dofa
+  dofa_ckpt: /nfs-stor/diaa.abuhani/eojepa/weights/dofa/DOFA_ViT_base_e100.pth
+  enc_finetune_blocks: 4    # online DOFA: last 4 blocks + final norm trained; EMA copy gives the targets
+  ema_start: 0.998          # EMA momentum ramps 0.998 -> 1.0 (V-JEPA)
+  cond: meteo
+  meso_vars: 15             # t2m mean/min/max, vpd mean/max, ssrd, tp, evap, sp, wind, swe, soil water 1-4
+  meso_hist_days: 90
+  p_drop: 0.15              # meteo action tokens -> null, per clip
+  latent: laplace
+  grad_ckpt: true
+loss:
+  token_valid_frac: 0.5
+  latent_weight: 0.5
+optim:
+  batch_size: 8
+  lr: 1.0e-4                # pretrained V-JEPA 2 predictor weights
+  new_lr_scale: 3.0         # conditioning embeddings, [CLD], DEM, Laplace head, new projections
+  enc_lr_scale: 0.1         # fine-tuned DOFA blocks: 1e-5
+  final_lr: 1.0e-6
+  wd: 0.04
+  warmup: 1000
+  total_steps: 30000
+  clip: 1.0
+run:
+  dir: /nfs-stor/diaa.abuhani/eojepa/runs/stage2_ac_era5_dofa_ema
+  seed: 0
+  log_every: 50
+  val_every: 1000
+  val_batches: 0
+  budget_h: 23.5

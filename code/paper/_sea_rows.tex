@@ -1,0 +1,26 @@
+\multicolumn{7}{l}{\textit{Deterministic Models}} \\
+SimVP           & 0.2098 & 0.0475 & 0.1586 & 1.4467 & 0.4938 & 0.1606 \\
+PhyDNet         & 0.0626 & 0.1124 & 0.3233 & 1.5278 & 0.5049 & 0.0362 \\
+PredRNN         & 0.0312 & 0.1325 & 0.3936 & 0.1619 & 0.4436 & $-$0.1503 \\
+PredRNN v2      & 0.1868 & 0.1070 & 0.3614 & 0.3961 & 0.5049 & 0.1227 \\
+TAU             & 0.1735 & 0.0482 & 0.1512 & 0.5183 & 0.4948 & 0.1386 \\
+Earthformer     & \underline{0.2879} & 0.0280 & 0.1109 & 0.6302 & 0.5551 & 0.1814 \\
+\midrule
+\multicolumn{7}{l}{\textit{Generative Models}} \\
+Wan2.1-Fun-InP* & 0.2537 & 0.0325 & 0.1208 & 0.7066 & 0.6050 & 0.2809 \\
+Latte           & 0.2050 & 0.0455 & 0.1680 & 1.4021 & 0.5613 & 0.1882 \\
+EO-WM           & \textbf{0.3022} & \textbf{0.0222} & \underline{0.1012} & 0.6927 & 0.6522 & 0.2942 \\
+\midrule
+\multicolumn{7}{l}{\textit{Latent World Models (Ours)}} \\
+EO-JEPA (joint, hand-made weather)              & -- & 0.0253 & 0.1062 & 0.8094 & 0.5246 & 0.2903 \\
+EO-JEPA-AC, hand-made weather                   & -- & 0.0256 & 0.1064 & 0.8508 & 0.5514 & 0.1307 \\
+EO-JEPA-AC, learned meteo (E-OBS)               & -- & 0.0250 & 0.1080 & 0.8213 & 0.5778 & 0.3213 \\
+EO-JEPA-AC, learned meteo + ERA5-Land           & -- & 0.0252 & 0.1072 & 0.8638 & 0.5886 & 0.2483 \\
+EO-JEPA-AC, learned meteo, DOFA                 & -- & 0.0245 & \textbf{0.1007} & 0.7632 & 0.6307 & 0.3337 \\
+EO-JEPA-AC, learned meteo, DOFA + EN21 MAE      & -- & 0.0246 & 0.1013 & 0.7830 & 0.6271 & 0.3354 \\
+EO-JEPA-AC, learned meteo + Tessera, DOFA       & -- & 0.0244 & 0.1013 & 0.7664 & 0.6562 & 0.3738 \\
+\cdashline{1-7}
+EO-JEPA-AC hybrid (EO-VAE target), $w{=}1$      & -- & 0.0237 & 0.1132 & \textbf{1.0068} & \textbf{0.7235} & \textbf{0.5517} \\
+EO-JEPA-AC hybrid (EO-VAE target), $w{=}0.5$    & -- & \underline{0.0234} & 0.1114 & \underline{0.8864} & \underline{0.7054} & \underline{0.5141} \\
+\midrule
+\textcolor{gray}{Persistence (last cloud-free pixel)} & \textcolor{gray}{--} & \textcolor{gray}{0.0303} & \textcolor{gray}{0.1262} & \textcolor{gray}{0.6514} & \textcolor{gray}{0.5363} & \textcolor{gray}{0.2164} \\

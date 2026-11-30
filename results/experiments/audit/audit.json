@@ -1,0 +1,416 @@
+{
+ "provenance": {
+  "checkpoints": {
+   "hybrid_frozen (step 29000)": {
+    "path": "/l/users/diaa.abuhani/eojepa/runs/stage2_ac_hybrid_frozen/best.pt",
+    "step": 29000,
+    "best": 0.7686705771856327,
+    "cfg_sha1": "abd0eb1d088c",
+    "file_sha1_head": "898ea78ef352"
+   },
+   "hybrid_flow (step 10000)": {
+    "path": "/l/users/diaa.abuhani/eojepa/runs/stage2_ac_hybrid_flow/best.pt",
+    "step": 10000,
+    "best": 0.9170342446824358,
+    "cfg_sha1": "5d5df59fc368",
+    "file_sha1_head": "32aad96b957a"
+   },
+   "decoder_align": {
+    "path": "/l/users/diaa.abuhani/eojepa/runs/decoder_align/best.pt",
+    "step": 52668,
+    "best": null,
+    "cfg_sha1": "bf21a9e8fbc5",
+    "file_sha1_head": "1505e062882e"
+   },
+   "eovae_ft": {
+    "path": "/l/users/diaa.abuhani/eojepa/runs/eovae_ft/best.pt",
+    "step": 19000,
+    "best": 0.006402791256413555,
+    "cfg_sha1": "fdc0f621ec41",
+    "file_sha1_head": "f33b9e38073a"
+   }
+  },
+  "numbers": {
+   "EO-WM rows, hybrid_frozen ckpt + aligned decoder": {
+    "extreme": {
+     "ENS": 0.2711738720797587,
+     "ndvi_mae": 0.10182504796452745,
+     "pixel_mae": 0.02894541876348639,
+     "trough_ndvi_mae": 0.11088727039909672,
+     "drop_amplitude_error": 0.2317100395868231
+    },
+    "seasonal": {
+     "ENS": 0.3171422578052299,
+     "per_window_ndvi_mae": 0.08160061201027922,
+     "per_window_pixel_mae": 0.019856704716902422,
+     "DRR_mean": 0.7770166922933683,
+     "DHR": 0.759625041848008,
+     "PDC_spearman": 0.5866681580634708
+    },
+    "source": "/l/users/diaa.abuhani/eojepa/eval/ens_hybrid_aligned"
+   },
+   "EO-WM rows, hybrid_frozen ckpt + aligned decoder, w=0.5": {
+    "extreme": {
+     "ENS": 0.26818337219737487,
+     "ndvi_mae": 0.09915561113560672,
+     "pixel_mae": 0.02965762997943378,
+     "trough_ndvi_mae": 0.10760225804165258,
+     "drop_amplitude_error": 0.25310324537940276
+    },
+    "seasonal": {
+     "ENS": 0.316996022801573,
+     "per_window_ndvi_mae": 0.08079898069190189,
+     "per_window_pixel_mae": 0.01966712401989166,
+     "DRR_mean": 0.6728625265261975,
+     "DHR": 0.7378640776699029,
+     "PDC_spearman": 0.5623425819894994
+    },
+    "source": "/l/users/diaa.abuhani/eojepa/eval/ens_hybrid_aligned"
+   },
+   "EO-WM rows, hybrid_frozen ckpt + frozen decoder": {
+    "extreme": {
+     "ENS": 0.24562961189000856,
+     "ndvi_mae": 0.13157793887043082,
+     "pixel_mae": 0.03719650725535632,
+     "trough_ndvi_mae": 0.14684714546944697,
+     "drop_amplitude_error": 0.15653673138495217
+    },
+    "seasonal": {
+     "ENS": 0.2968203361251168,
+     "per_window_ndvi_mae": 0.11316452712409251,
+     "per_window_pixel_mae": 0.02372878489625592,
+     "DRR_mean": 1.0068242937588268,
+     "DHR": 0.7234683629059256,
+     "PDC_spearman": 0.5516789351618434
+    },
+    "source": "/l/users/diaa.abuhani/eojepa/eval/ens_hybrid_frozen"
+   },
+   "EO-WM rows, FLOW ckpt deterministic head + aligned decoder": {
+    "extreme": {
+     "ENS": 0.2731092408231887,
+     "ndvi_mae": 0.1011453871032007,
+     "pixel_mae": 0.028741368958787983,
+     "trough_ndvi_mae": 0.10950040031316902,
+     "drop_amplitude_error": 0.22920416761714585
+    },
+    "seasonal": {
+     "ENS": 0.3176824624913554,
+     "per_window_ndvi_mae": 0.0831262132713559,
+     "per_window_pixel_mae": 0.01983529800853279,
+     "DRR_mean": 0.7532828232652964,
+     "DHR": 0.7582859055908939,
+     "PDC_spearman": 0.6005453338720886
+    },
+    "source": "/l/users/diaa.abuhani/eojepa/eval/flow_hybrid_aligned"
+   },
+   "EN21, hybrid_frozen ckpt + aligned decoder": {
+    "iid_test_split": {
+     "EarthNetScore": 0.329498836416787,
+     "Value (MAD)": 0.26703069381568045,
+     "Trend (OLS)": 0.3541430370080112,
+     "Distribution (EMD)": 0.26458541214581704,
+     "Perceptual (SSIM)": 0.5581773738840462
+    },
+    "ood_test_split": {
+     "EarthNetScore": 0.3202668575385806,
+     "Value (MAD)": 0.2552087641001617,
+     "Trend (OLS)": 0.3531903167747027,
+     "Distribution (EMD)": 0.2657083022851081,
+     "Perceptual (SSIM)": 0.505979684378277
+    },
+    "source": "/l/users/diaa.abuhani/eojepa/preds/readout_hybrid_aligned"
+   },
+   "EN21, hybrid_frozen ckpt + frozen decoder": {
+    "iid_test_split": {
+     "EarthNetScore": 0.3033736591222988,
+     "Value (MAD)": 0.2518149347118663,
+     "Trend (OLS)": 0.3366921883766562,
+     "Distribution (EMD)": 0.2438981288278905,
+     "Perceptual (SSIM)": 0.46647314683199403
+    },
+    "ood_test_split": {
+     "EarthNetScore": 0.2964808389486494,
+     "Value (MAD)": 0.24202745572696083,
+     "Trend (OLS)": 0.3361263806671425,
+     "Distribution (EMD)": 0.245072572327861,
+     "Perceptual (SSIM)": 0.4339638480420091
+    },
+    "source": "/l/users/diaa.abuhani/eojepa/preds/readout_hybrid_frozen"
+   },
+   "PASTIS (hybrid_frozen ckpt, no decoder)": {
+    "summary": {
+     "0.1": {
+      "ctx": {
+       "miou": 0.11821209142605464,
+       "std": 0.0008999453295284675
+      },
+      "ctx+fc_full": {
+       "miou": 0.1594230979681015,
+       "std": 0.004493987948926436
+      },
+      "ctx+fc_no_weather": {
+       "miou": 0.15930846830209097,
+       "std": 0.0080491470254559
+      },
+      "ctx+fc_no_tessera": {
+       "miou": 0.15059252580006918,
+       "std": 0.005640158152783293
+      },
+      "ctx+fc_no_dem": {
+       "miou": 0.16024407744407654,
+       "std": 0.005698251371254588
+      },
+      "ctx+fc_no_date": {
+       "miou": 0.15861893693606058,
+       "std": 0.004335548097897673
+      },
+      "ctx+fc_nocond": {
+       "miou": 0.1495772749185562,
+       "std": 0.00830493561013539
+      },
+      "ctx+true": {
+       "miou": 0.18538046379884085,
+       "std": 0.0005304808844199853
+      },
+      "gain_fc_full": {
+       "mean": 0.04121100654204687,
+       "std": 0.004526163837012151,
+       "recovered": 0.6135477917095372
+      },
+      "gain_fc_no_weather": {
+       "mean": 0.041096376876036324,
+       "std": 0.008270884171381361,
+       "recovered": 0.6118411898973876
+      },
+      "delta_vs_full_no_weather": {
+       "mean": -0.00011462966601053874,
+       "std": 0.0038806788617362516
+      },
+      "gain_fc_no_tessera": {
+       "mean": 0.032380434374014534,
+       "std": 0.005676281008769777,
+       "recovered": 0.48207859190486685
+      },
+      "delta_vs_full_no_tessera": {
+       "mean": -0.008830572168032328,
+       "std": 0.0011529328991057033
+      },
+      "gain_fc_no_dem": {
+       "mean": 0.042031986018021904,
+       "std": 0.006034593441623008,
+       "recovered": 0.6257705008056961
+      },
+      "delta_vs_full_no_dem": {
+       "mean": 0.0008209794759750366,
+       "std": 0.002238446412962736
+      },
+      "gain_fc_no_date": {
+       "mean": 0.04040684551000595,
+       "std": 0.004343985628550496,
+       "recovered": 0.601575474923628
+      },
+      "delta_vs_full_no_date": {
+       "mean": -0.0008041610320409139,
+       "std": 0.00020720328976349764
+      },
+      "gain_fc_nocond": {
+       "mean": 0.03136518349250158,
+       "std": 0.008307358947435518,
+       "recovered": 0.46696357801293736
+      },
+      "delta_vs_full_nocond": {
+       "mean": -0.009845823049545288,
+       "std": 0.0038117473207206986
+      }
+     },
+     "1.0": {
+      "ctx": {
+       "miou": 0.1797169248263041,
+       "std": 0.003997781312185854
+      },
+      "ctx+fc_full": {
+       "miou": 0.22850399216016135,
+       "std": 0.0030449167990547863
+      },
+      "ctx+fc_no_weather": {
+       "miou": 0.23313331107298532,
+       "std": 0.002476657231396526
+      },
+      "ctx+fc_no_tessera": {
+       "miou": 0.22056357065836588,
+       "std": 0.0023363974423883205
+      },
+      "ctx+fc_no_dem": {
+       "miou": 0.23349754015604654,
+       "std": 0.0024516180000178724
+      },
+      "ctx+fc_no_date": {
+       "miou": 0.2304698328177134,
+       "std": 0.0026711481937105905
+      },
+      "ctx+fc_nocond": {
+       "miou": 0.22027470171451569,
+       "std": 0.0011030229036676719
+      },
+      "ctx+true": {
+       "miou": 0.30393821001052856,
+       "std": 0.005681857909918735
+      },
+      "gain_fc_full": {
+       "mean": 0.048787067333857216,
+       "std": 0.0057684248619162826,
+       "recovered": 0.3927432183744059
+      },
+      "gain_fc_no_weather": {
+       "mean": 0.05341638624668121,
+       "std": 0.004672690753137592,
+       "recovered": 0.4300099308058427
+      },
+      "delta_vs_full_no_weather": {
+       "mean": 0.004629318912823995,
+       "std": 0.0011122916173215193
+      },
+      "gain_fc_no_tessera": {
+       "mean": 0.04084664583206177,
+       "std": 0.001661757809104271,
+       "recovered": 0.32882163287463
+      },
+      "delta_vs_full_no_tessera": {
+       "mean": -0.00794042150179545,
+       "std": 0.00438892286370813
+      },
+      "gain_fc_no_dem": {
+       "mean": 0.05378061532974243,
+       "std": 0.006038332153259961,
+       "recovered": 0.43294202962063966
+      },
+      "delta_vs_full_no_dem": {
+       "mean": 0.004993547995885213,
+       "std": 0.0014631870047371771
+      },
+      "gain_fc_no_date": {
+       "mean": 0.0507529079914093,
+       "std": 0.006542741152824233,
+       "recovered": 0.4085685308773049
+      },
+      "delta_vs_full_no_date": {
+       "mean": 0.0019658406575520835,
+       "std": 0.0023487681642947495
+      },
+      "gain_fc_nocond": {
+       "mean": 0.04055777688821157,
+       "std": 0.0044326132750625614,
+       "recovered": 0.32649619449728756
+      },
+      "delta_vs_full_nocond": {
+       "mean": -0.00822929044564565,
+       "std": 0.0019444440158269633
+      }
+     }
+    },
+    "ckpt_logged": "/l/users/diaa.abuhani/eojepa/runs/stage2_ac_hybrid_frozen/best.pt"
+   }
+  }
+ },
+ "hygiene": {
+  "n_train_cubes": 23411,
+  "n_val_cubes": 493,
+  "val_rule": "md5(cube name) < 2% (random by cube)",
+  "iid_test_split": {
+   "n": 4219,
+   "same_cube_as_train": 0,
+   "same_location_as_train": 1213,
+   "tiles_shared_with_train": 82
+  },
+  "ood_test_split": {
+   "n": 4214,
+   "same_cube_as_train": 0,
+   "same_location_as_train": 0,
+   "tiles_shared_with_train": 0
+  },
+  "extreme_windows": {
+   "n_windows": 1440,
+   "n_cubes": 1440,
+   "same_cube_as_train": 0,
+   "same_location_as_train": 189,
+   "tiles_shared_with_train": 4,
+   "years": {
+    "2018": 1440
+   }
+  },
+  "seasonal_windows": {
+   "n_windows": 818,
+   "n_cubes": 380,
+   "same_cube_as_train": 0,
+   "same_location_as_train": 0,
+   "tiles_shared_with_train": 0,
+   "years": {
+    "2017": 380
+   }
+  },
+  "decoder_align_train_tokens": {
+   "n": 23411,
+   "all_in_en21_train": true
+  },
+  "decoder_align_val_tokens": {
+   "n": 493,
+   "all_in_en21_train": true
+  },
+  "pastis_used_in_training": "no: PASTIS files are read only by eval_pastis.py / build_pastis.py"
+ },
+ "tessera": {
+  "tessera_extreme_windows_y-1.npz": {
+   "n": 1440,
+   "years": {
+    "2017": 1440
+   },
+   "covered_gt50pct": 1.0
+  },
+  "tessera_iid_test_split_y-1.npz": {
+   "n": 4219,
+   "years": {
+    "2016": 596,
+    "2017": 2254,
+    "2018": 1365,
+    "2019": 4
+   },
+   "covered_gt50pct": 0.8577862052619104
+  },
+  "tessera_ood_test_split_y-1.npz": {
+   "n": 4214,
+   "years": {
+    "2016": 424,
+    "2017": 2010,
+    "2018": 1777,
+    "2019": 3
+   },
+   "covered_gt50pct": 0.8984337921214998
+  },
+  "tessera_seasonal_windows_y-1.npz": {
+   "n": 818,
+   "years": {
+    "2017": 259,
+    "2018": 319,
+    "2016": 240
+   },
+   "covered_gt50pct": 0.706601466992665
+  },
+  "tessera_train_y-1.npz": {
+   "n": 23904,
+   "years": {
+    "2016": 3160,
+    "2017": 12893,
+    "2018": 7813,
+    "2019": 38
+   },
+   "covered_gt50pct": 0.8657128514056225
+  },
+  "tessera_pastis_2018.npz": {
+   "n": 2433,
+   "years": {
+    "2018": 2433
+   },
+   "covered_gt50pct": 1.0
+  }
+ }
+}

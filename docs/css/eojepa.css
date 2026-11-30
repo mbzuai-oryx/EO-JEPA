@@ -1,0 +1,58 @@
+/* EO-JEPA additions to the EO-Jev page style (css/style.css): static results tables. */
+.score-table { width: 100%; min-width: 560px; border-collapse: separate; border-spacing: 0; font-size: 14.5px; font-variant-numeric: tabular-nums; }
+.score-table th, .score-table td { padding: 9px 12px; text-align: center; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.score-table th:first-child, .score-table td:first-child { text-align: left; padding-left: 16px; }
+.score-table thead th { font-size: 13px; font-weight: 700; color: var(--ink-2); border-bottom: 1px solid var(--line-2); vertical-align: bottom; }
+.score-table thead th small { display: block; font-size: 11.5px; font-weight: 500; color: var(--muted); }
+.score-table tbody tr:last-child td { border-bottom: 0; }
+.score-table tr.ours td { background: var(--m-eo-tint); font-weight: 800; color: var(--abyss); }
+.score-table tr.ours td:first-child { box-shadow: inset 4px 0 0 var(--m-eo); }
+.score-table tr.ref td { color: var(--muted); font-style: italic; }
+.score-table tr.grp td { font-size: 12px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); padding-top: 14px; }
+.score-table td.best { font-weight: 800; }
+.table-note { margin: 10px 2px 0; font-size: 13.5px; color: var(--ink-2); }
+.tables { display: grid; gap: 18px; }
+.table-title { margin: 0; padding: 14px 16px 4px; font-size: 15px; font-weight: 700; color: var(--ink); }
+
+/* Hero: a wall of real cubes behind a dark scrim (after senseable.mit.edu/global-interiors), in the page colours */
+.hero-geo { background: var(--abyss); color: #fff; padding-bottom: 150px; }
+.geo-wall { overflow: hidden; }
+.wall-track { position: absolute; top: -40px; left: -60px; display: grid; grid-template-columns: repeat(var(--cols, 10), 188px);
+  gap: 34px 26px; animation: wall-drift 140s linear infinite alternate; will-change: transform; }
+@keyframes wall-drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-420px, -160px, 0); } }
+.cell { width: 188px; }
+.cell .img { position: relative; width: 188px; height: 188px; border-radius: 22px; overflow: hidden;
+  background-repeat: no-repeat; background-color: #23344a; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .22);
+  transition: background-position 0s; }
+.cell .img::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .18); }
+.cell .badge-ndvi { position: absolute; left: 12px; top: 12px; padding: 2px 7px; border-radius: 5px; font-size: 11px; font-weight: 700;
+  letter-spacing: .02em; color: #fff; background: rgba(58, 143, 92, .92); }
+.cell .date { position: absolute; right: 10px; bottom: 9px; padding: 1px 7px; border-radius: 99px; font: 500 11px/1.6 "JetBrains Mono", monospace;
+  color: #fff; background: rgba(10, 26, 47, .62); }
+.cell .place { margin-top: 9px; font-size: 16px; font-weight: 500; color: rgba(255, 255, 255, .92); text-align: center; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis; }
+.wall-scrim { position: absolute; inset: 0; background:
+  radial-gradient(ellipse 60% 52% at 50% 46%, rgba(10, 26, 47, .80), rgba(10, 26, 47, .62) 62%, rgba(10, 26, 47, .70)),
+  linear-gradient(180deg, rgba(10, 26, 47, .55), rgba(10, 26, 47, 0) 22%, rgba(10, 26, 47, 0) 78%, rgba(10, 26, 47, .85)); }
+.hero-geo .dot-title { font-family: "Doto", "JetBrains Mono", monospace; font-weight: 900; letter-spacing: .02em; color: #fff;
+  font-size: 1.55em; line-height: 1; text-shadow: 0 0 22px rgba(42, 161, 179, .35); }
+.hero-geo .title-rest { color: rgba(255, 255, 255, .92); font-weight: 500; }
+.hero-geo .authors, .hero-geo .authors a { color: #fff; }
+.hero-geo .authors a { border-bottom-color: rgba(255, 255, 255, .45); }
+.hero-geo .authors sup, .hero-geo .affils sup { color: rgba(255, 255, 255, .7); }
+.hero-geo .affils, .hero-geo .affils .muted { color: rgba(255, 255, 255, .78); }
+.hero-geo .stats div { background: rgba(10, 26, 47, .55); border-color: rgba(255, 255, 255, .16); }
+.hero-geo .stats dt { color: #fff; }
+.hero-geo .stats dd { color: rgba(255, 255, 255, .78); }
+.wall-note { position: relative; margin: 16px auto 0; font-size: 12.5px; color: rgba(255, 255, 255, .6); }
+.scroll-down { position: absolute; left: 50%; bottom: -96px; transform: translateX(-50%); width: 58px; height: 58px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--m-eo); box-shadow: 0 10px 28px rgba(58, 143, 92, .45); transition: transform .2s; }
+.scroll-down:hover { transform: translateX(-50%) translateY(2px); }
+.scroll-down svg { width: 26px; height: 26px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+/* header over the dark hero until the page scrolls */
+.site-header:not(.is-scrolled) .site-nav a { color: rgba(255, 255, 255, .86); }
+.site-header:not(.is-scrolled) .brand img { filter: brightness(0) invert(1); }
+.site-header:not(.is-scrolled) .nav-cta { background: var(--m-eo); }
+@media (max-width: 720px) { .wall-track { grid-template-columns: repeat(var(--cols, 10), 132px); gap: 24px 16px; }
+  .cell, .cell .img { width: 132px; } .cell .img { height: 132px; border-radius: 16px; } .cell .place { font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) { .wall-track { animation: none; } }

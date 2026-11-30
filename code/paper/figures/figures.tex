@@ -1,0 +1,67 @@
+% Method (paper/make_method_figure.py) and EarthNet2021 long-horizon figures (paper/make_long_figures.py)
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_method.pdf}
+\caption{\textbf{EO-JEPA-AC.} (a) Frozen encoders map each 10-day step to a DOFA latent and EO-VAE tokens; a learned
+meteorological encoder turns daily ERA5-Land into one action per step. A block-causal predictor, initialised from
+V-JEPA~2, predicts the next step and is trained with teacher forcing and rollout on cloud-free tokens; the EO-VAE
+decoder renders the forecast. (b) Long horizons chain 150-day windows: weather drives the first chunk only, and each
+chunk is blended with persistence and a same-season anchor using weights chosen on held-out tiles.}
+\label{fig:method}
+\end{figure*}
+
+% Alternative to fig:method in the panel style (paper/make_arch_figure.py; thumbnails from one IID test cube)
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_arch.pdf}
+\caption{\textbf{EO-JEPA-AC.} Frozen DOFA and EO-VAE encoders (\textcolor[HTML]{4FA3D9}{snowflake}) map each 10-day
+step of Sentinel-2 to a latent $z_k$ and pixel-decodable tokens $v_k$; a trained causal meteorological encoder
+(flame) turns 90 antecedent days plus the horizon of daily ERA5-Land into one action $a_k$ per step. With the
+previous-year Tessera prefix $p$, a DEM embedding and a date state $s_k$, these are interleaved into a block-causal
+sequence for the predictor $\Phi_{\mathrm{AC}}$ (ViT-L, initialised from V-JEPA~2). Its heads predict
+$\hat z_{k+1}$ and $\hat v_{k+1}$, trained with an L1 loss on cloud-free tokens against the frozen encoders' output for the
+next frames (stop-gradient), under teacher forcing and rollout. The action and the prefix are each dropped with
+probability 0.15 to allow classifier-free guidance. At inference the EO-VAE decoder (frozen or aligned) renders
+$\hat v$. Long horizons chain 100-day chunks in which weather drives the first chunk only. Each chunk is blended with
+the seasonal anchor and persistence using weights fitted out of fold by tile. Thumbnails are a real IID test cube
+and its forecast.}
+\label{fig:arch}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_horizon.pdf}
+\caption{\textbf{Error over the forecast horizon.} Reflectance MAE per target frame (3-frame moving average);
+shaded bands mark alternate 100-day rollout chunks. Aligned decoder; on Extreme the cross-fitted blend selects the model
+alone, so its curve coincides with ``full weather''.}
+\label{fig:horizon}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_weather.pdf}
+\caption{\textbf{Weather over the rollout.} (a) Extreme ENS vs.\ weather weight in the second chunk, frozen and
+aligned decoder; dashed: best published (SGConvLSTM). (b) Seasonal ENS (aligned decoder) with weather in chunk 1 only (fade), without the Tessera land prior, and both;
+all variants stay far above the best published model.
+(c) Per-chunk blend weights chosen on held-out tiles (mean over folds).}
+\label{fig:weather}
+\end{figure*}
+
+% Operating modes (paper/make_modes_figures.py); tab_modes.tex carries its own caption
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_modes.pdf}
+\caption{\textbf{Tessera dial.} One model, Tessera guidance $b\in\{0,.25,.5,.75,1\}$ between response mode ($b{=}0$,
+Tessera off) and forecast mode ($b{=}1$). Accuracy (ENS) and weather-response error trade off monotonically.}
+\label{fig:modes}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_skill.pdf}
+\caption{\textbf{Skill over the rollout} (aligned decoder, plain model, no blend; per 100-day chunk). (a) MAE skill
+over persistence, $1-\mathrm{MAE}/\mathrm{MAE}_\text{pers}$. (b) MAE skill over the same date one year earlier.
+(c) SSIM. The model is trained to forecast 100 days (shaded) and rolled out to 700: skill is high in the first year
+and settles at seasonal-climatology level in the second without diverging.}
+\label{fig:skill}
+\end{figure*}

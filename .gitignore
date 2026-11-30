@@ -1,0 +1,27 @@
+__pycache__/
+*.pyc
+# job logs, scratch diagnostics
+logs/
+_diag/
+# EO-WM files: not redistributed (no licence); recreate with scripts/fetch_eowm.sh
+benchmark_csv/
+code/eval/eowm_seasonal_metrics.py
+code/eval/eowm_extreme_metrics.py
+# data / checkpoints never live in the repo (they are on /l)
+*.pt
+*.npz
+*.npy
+*.nc
+# not part of this project's pipeline (separate evaluator added outside this work)
+code/scripts/eval_seasonal_pairs.py
+code/slurm/eval_seasonal.sbatch
+# large local backups / archives and third-party papers (not redistributable)
+results/backup_l_*/
+results/*.tgz
+results/*.pdf
+# unpublished paper source (kept locally until the arXiv version is out)
+manuscript/
+# NFS silly-rename files
+.nfs*
+# Python env created by code/cluster/setup.sh
+.env/

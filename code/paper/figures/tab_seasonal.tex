@@ -1,0 +1,33 @@
+\begin{table*}[t]
+\centering
+\caption{\textbf{Seasonal matched-pair benchmark.} EO-WM benchmark: same location, two years with different weather. DRR: divergence-response ratio (best at 1); P-/N-MAE: pixel / NDVI MAE; DHR: direction hit rate; PDC: pair-difference Spearman correlation. Bold: best; underline: second best; gray rows are not ranked.}
+\label{tab:seasonal}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{l|ccc|ccc}
+\toprule
+\multirow{2}{*}{Model} & \multicolumn{3}{c|}{Accuracy} & \multicolumn{3}{c}{Weather response} \\
+ & ENS$\uparrow$ & P-MAE$\downarrow$ & N-MAE$\downarrow$ & DRR$\rightarrow\!1$ & DHR$\uparrow$ & PDC$\uparrow$ \\
+\midrule
+\multicolumn{7}{l}{\textit{Published, deterministic}} \\
+SimVP & 0.210 & 0.048 & 0.159 & 1.447 & 0.494 & 0.161 \\
+PhyDNet & 0.063 & 0.112 & 0.323 & 1.528 & 0.505 & 0.036 \\
+PredRNN & 0.031 & 0.133 & 0.394 & 0.162 & 0.444 & $-$0.150 \\
+PredRNN v2 & 0.187 & 0.107 & 0.361 & 0.396 & 0.505 & 0.123 \\
+TAU & 0.173 & 0.048 & 0.151 & 0.518 & 0.495 & 0.139 \\
+Earthformer & 0.288 & 0.028 & 0.111 & 0.630 & 0.555 & 0.181 \\
+\midrule
+\multicolumn{7}{l}{\textit{Published, generative}} \\
+Wan2.1-Fun-InP* & 0.254 & 0.033 & 0.121 & 0.707 & 0.605 & 0.281 \\
+Latte & 0.205 & 0.045 & 0.168 & 1.402 & 0.561 & 0.188 \\
+EO-WM & 0.302 & \underline{0.022} & 0.101 & 0.693 & 0.652 & 0.294 \\
+\midrule
+\multicolumn{7}{l}{\textit{Latent world models (ours)}} \\
+EO-JEPA-AC, frozen decoder & 0.297 & 0.024 & 0.113 & \textbf{1.007} & 0.723 & 0.552 \\
+\textbf{EO-JEPA-AC, aligned decoder} & \textbf{0.317} & \textbf{0.020} & \underline{0.082} & 0.777 & \underline{0.760} & \textbf{0.587} \\
+\quad response mode (Tessera off) & \underline{0.316} & \textbf{0.020} & \textbf{0.081} & \underline{0.819} & \textbf{0.768} & \underline{0.584} \\
+\midrule
+\textcolor{gray}{Persistence} & \textcolor{gray}{0.277} & \textcolor{gray}{0.030} & \textcolor{gray}{0.126} & \textcolor{gray}{0.651} & \textcolor{gray}{0.536} & \textcolor{gray}{0.216} \\
+\bottomrule
+\end{tabular}}
+\end{table*}

@@ -1,0 +1,168 @@
+% Paper revision tables (results/experiments/tables/main_tables.tex), written 2026-10-12.
+% Requires: booktabs, multirow, graphicx, xcolor.
+% Rules applied: one checkpoint for all our rows (runs/stage2_ac_hybrid_frozen/best.pt, step 29000); flow-matching head
+% not reported; no bold anywhere, because no CI against a competitor exists yet (Phase 2: seeds + paired bootstrap);
+% our rows are a single training seed, so the std is a red placeholder; red [TODO] marks every value or wording still open.
+\providecommand{\TODO}[1]{\textcolor{red}{[TODO: #1]}}
+\providecommand{\pmstd}{{\scriptsize\textcolor{red}{$\pm$?}}}
+
+%--------------------------------------------------------------------------------------------------------------------
+\begin{table*}[t]
+\centering
+\caption{\textbf{EarthNet2021 IID and OOD test tracks} (official EarthNetScore, toolkit v0.3.11; one deterministic
+forecast per cube). Published rows as reported: Arcon, Channel-U-Net and persistence from the EarthNet2021 paper;
+ConvLSTM from Diaconu et al.\ (workshop 2022); SGCL / SGEDCL \TODO{cite}; Earthformer as reported in \TODO{cite}. $^\S$HyDiffVeg: reported numbers, no public code,
+sampling protocol unknown (possibly best of several samples); not ranked. Ours: single training seed, std over seeds
+\TODO{Phase 2}. Hybrid rows differ only in the pixel decoder: frozen EO-VAE decoder vs.\ the decoder aligned to forecast
+tokens on training cubes. No entry is bold: paired-bootstrap CIs against the baselines are pending.}
+\label{tab:en21}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{l|ccccc|ccccc}
+\toprule
+\multirow{2}{*}{Model} & \multicolumn{5}{c|}{IID} & \multicolumn{5}{c}{OOD} \\
+ & ENS$\uparrow$ & MAD$\uparrow$ & OLS$\uparrow$ & EMD$\uparrow$ & SSIM$\uparrow$ & ENS$\uparrow$ & MAD$\uparrow$ & OLS$\uparrow$ & EMD$\uparrow$ & SSIM$\uparrow$ \\
+\midrule
+\multicolumn{11}{l}{\textit{Published}} \\
+Arcon                    & 0.2803 & 0.2414 & 0.3216 & 0.2258 & 0.3863 & 0.2655 & 0.2314 & 0.3088 & 0.2177 & 0.3432 \\
+Channel-U-Net            & 0.2902 & 0.2482 & 0.3381 & 0.2336 & 0.3973 & 0.2854 & 0.2402 & 0.3390 & 0.2371 & 0.3721 \\
+ConvLSTM                 & 0.3266 & 0.2638 & 0.3513 & 0.2623 & 0.5565 & 0.3204 & 0.2541 & 0.3522 & 0.2660 & 0.5125 \\
+SGCL                     & 0.3176 & 0.2580 & 0.3456 & 0.2533 & 0.5292 & 0.3146 & 0.2512 & 0.3481 & 0.2597 & 0.4977 \\
+SGEDCL                   & 0.3164 & 0.2576 & 0.3440 & 0.2532 & 0.5237 & 0.3121 & 0.2497 & 0.3450 & 0.2587 & 0.4887 \\
+Earthformer              & 0.3425 & 0.2749 & 0.3619 & 0.2701 & 0.6350 & 0.3252 & 0.2541 & 0.3580 & 0.2732 & 0.5269 \\
+\textcolor{gray}{HyDiffVeg$^\S$} & \textcolor{gray}{0.3796} & \textcolor{gray}{0.2576} & \textcolor{gray}{0.4355} & \textcolor{gray}{0.3439} & \textcolor{gray}{0.6895} & \textcolor{gray}{0.3747} & \textcolor{gray}{0.2462} & \textcolor{gray}{0.4299} & \textcolor{gray}{0.3485} & \textcolor{gray}{0.7049} \\
+\midrule
+\multicolumn{11}{l}{\textit{Latent world models (ours)}} \\
+EO-JEPA-AC, DOFA latent, trained read-out & 0.2935\pmstd & 0.2500 & 0.3343 & 0.2398 & 0.4051 & 0.2869\pmstd & 0.2410 & 0.3351 & 0.2429 & 0.3716 \\
+EO-JEPA-AC hybrid, frozen decoder         & 0.3034\pmstd & 0.2518 & 0.3367 & 0.2439 & 0.4665 & 0.2965\pmstd & 0.2420 & 0.3361 & 0.2451 & 0.4340 \\
+EO-JEPA-AC hybrid, aligned decoder        & 0.3295\pmstd & 0.2670 & 0.3541 & 0.2646 & 0.5582 & 0.3203\pmstd & 0.2552 & 0.3532 & 0.2657 & 0.5060 \\
+\midrule
+\textcolor{gray}{Persistence (EarthNet2021, context mean)} & \textcolor{gray}{0.2625} & \textcolor{gray}{0.2315} & \textcolor{gray}{0.3239} & \textcolor{gray}{0.2099} & \textcolor{gray}{0.3265} & \textcolor{gray}{0.2587} & \textcolor{gray}{0.2248} & \textcolor{gray}{0.3236} & \textcolor{gray}{0.2123} & \textcolor{gray}{0.3112} \\
+\textcolor{gray}{Persistence (ours, last cloud-free pixel)} & \textcolor{gray}{0.2708} & \textcolor{gray}{0.2360} & \textcolor{gray}{0.3239} & \textcolor{gray}{0.2213} & \textcolor{gray}{0.3419} & \textcolor{gray}{0.2649} & \textcolor{gray}{0.2279} & \textcolor{gray}{0.3236} & \textcolor{gray}{0.2234} & \textcolor{gray}{0.3177} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+%--------------------------------------------------------------------------------------------------------------------
+\begin{table*}[t]
+\centering
+\caption{\textbf{Extreme Summer benchmark} (EO-WM protocol; ENS: EarthNet toolkit per window, components averaged over
+windows, harmonic mean). N-MAE / P-MAE: NDVI / pixel MAE; TN-MAE: trough-frame NDVI MAE; DAE: drop-amplitude error,
+per drop-intensity tertile (480 windows each). Published rows from the EO-WM paper (``*'':
+fine-tuned from pretrained weights). Ours: single training seed, std \TODO{Phase 2}. No entry is bold: CIs against the
+baselines are pending. Persistence (last cloud-free pixel) is not ranked.}
+\label{tab:extreme_summer}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccc|cc|cc|cc}
+\toprule
+\multirow{2}{*}{Model} & \multirow{2}{*}{ENS$\uparrow$} & \multirow{2}{*}{P-MAE$\downarrow$} & \multirow{2}{*}{N-MAE$\downarrow$}
+ & \multicolumn{2}{c|}{Low bin} & \multicolumn{2}{c|}{Mid bin} & \multicolumn{2}{c}{High bin} \\
+ & & & & TN-MAE$\downarrow$ & DAE$\downarrow$ & TN-MAE$\downarrow$ & DAE$\downarrow$ & TN-MAE$\downarrow$ & DAE$\downarrow$ \\
+\midrule
+\multicolumn{10}{l}{\textit{Deterministic}} \\
+SimVP           & 0.1177 & 0.0686 & 0.1846 & 0.2142 & 0.2857 & 0.2275 & 0.2844 & 0.2247 & 0.2896 \\
+PhyDNet         & 0.1157 & 0.0918 & 0.2639 & 0.2733 & 0.3317 & 0.2761 & 0.3464 & 0.2458 & 0.3458 \\
+PredRNN         & 0.0589 & 0.1357 & 0.3757 & 0.3782 & 0.3169 & 0.3812 & 0.3226 & 0.3721 & 0.3154 \\
+PredRNN v2      & 0.1435 & 0.0655 & 0.2358 & 0.2643 & 0.2961 & 0.2874 & 0.3098 & 0.2749 & 0.3073 \\
+TAU             & 0.1348 & 0.0781 & 0.2293 & 0.2456 & 0.3229 & 0.2553 & 0.3525 & 0.2441 & 0.3488 \\
+Earthformer     & 0.2539 & 0.0355 & 0.1099 & 0.1271 & 0.2227 & 0.1348 & 0.2801 & 0.1338 & 0.3084 \\
+\midrule
+\multicolumn{10}{l}{\textit{Generative}} \\
+Wan2.1-Fun-InP* & 0.2028 & 0.0434 & 0.1345 & 0.1371 & 0.2176 & 0.1447 & 0.2538 & 0.1426 & 0.2694 \\
+Latte           & 0.1480 & 0.0581 & 0.1983 & 0.1934 & 0.2342 & 0.1972 & 0.2868 & 0.2020 & 0.3017 \\
+EO-WM           & 0.2543 & 0.0332 & 0.1106 & 0.1266 & 0.2192 & 0.1296 & 0.2427 & 0.1281 & 0.2372 \\
+\midrule
+\multicolumn{10}{l}{\textit{Latent world models (ours)}} \\
+EO-JEPA-AC, DOFA latent, trained read-out & 0.1830\pmstd & 0.0438 & 0.1716\pmstd & 0.1740 & 0.1689 & 0.1906 & 0.2188 & 0.2147 & 0.2193 \\
+EO-JEPA-AC hybrid, frozen decoder  & 0.2456\pmstd & 0.0372 & 0.1316\pmstd & 0.1341 & 0.1330 & 0.1693 & 0.1757 & 0.1800 & 0.1609 \\
+EO-JEPA-AC hybrid, aligned decoder & 0.2712\pmstd & 0.0289 & 0.1018\pmstd & 0.1112 & 0.1627 & 0.1271 & 0.2626 & 0.1235 & 0.2699 \\
+\midrule
+\textcolor{gray}{Persistence} & \textcolor{gray}{0.1292} & \textcolor{gray}{0.0614} & \textcolor{gray}{0.1728} & \textcolor{gray}{0.1766} & \textcolor{gray}{0.2822} & \textcolor{gray}{0.1857} & \textcolor{gray}{0.4271} & \textcolor{gray}{0.1969} & \textcolor{gray}{0.4640} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+%--------------------------------------------------------------------------------------------------------------------
+\begin{table*}[t]
+\centering
+\caption{\textbf{Seasonal Matched-Pair benchmark} (818 windows; ENS as in Table~\ref{tab:extreme_summer}). DRR:
+divergence-response ratio (ideal 1); DHR: directional hit rate; PDC: Spearman paired divergence correlation. Published
+rows from the EO-WM paper. Ours: single training seed, std \TODO{Phase 2}. No entry is bold: CIs against the baselines
+are pending. Persistence is not ranked.}
+\label{tab:seasonal_pairs}
+\setlength{\tabcolsep}{4pt}
+\resizebox{0.8\linewidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+Model & ENS$\uparrow$ & P-MAE$\downarrow$ & N-MAE$\downarrow$ & DRR$\rightarrow\!1$ & DHR$\uparrow$ & PDC$\uparrow$ \\
+\midrule
+\multicolumn{7}{l}{\textit{Deterministic}} \\
+SimVP           & 0.2098 & 0.0475 & 0.1586 & 1.4467 & 0.4938 & 0.1606 \\
+PhyDNet         & 0.0626 & 0.1124 & 0.3233 & 1.5278 & 0.5049 & 0.0362 \\
+PredRNN         & 0.0312 & 0.1325 & 0.3936 & 0.1619 & 0.4436 & $-$0.1503 \\
+PredRNN v2      & 0.1868 & 0.1070 & 0.3614 & 0.3961 & 0.5049 & 0.1227 \\
+TAU             & 0.1735 & 0.0482 & 0.1512 & 0.5183 & 0.4948 & 0.1386 \\
+Earthformer     & 0.2879 & 0.0280 & 0.1109 & 0.6302 & 0.5551 & 0.1814 \\
+\midrule
+\multicolumn{7}{l}{\textit{Generative}} \\
+Wan2.1-Fun-InP* & 0.2537 & 0.0325 & 0.1208 & 0.7066 & 0.6050 & 0.2809 \\
+Latte           & 0.2050 & 0.0455 & 0.1680 & 1.4021 & 0.5613 & 0.1882 \\
+EO-WM           & 0.3022 & 0.0222 & 0.1012 & 0.6927 & 0.6522 & 0.2942 \\
+\midrule
+\multicolumn{7}{l}{\textit{Latent world models (ours)}} \\
+EO-JEPA-AC, DOFA latent, trained read-out & 0.2947\pmstd & 0.0244 & 0.1013\pmstd & 0.7664 & 0.6562 & 0.3738\pmstd \\
+EO-JEPA-AC hybrid, frozen decoder  & 0.2968\pmstd & 0.0237 & 0.1132\pmstd & 1.0068 & 0.7235 & 0.5517\pmstd \\
+EO-JEPA-AC hybrid, aligned decoder & 0.3171\pmstd & 0.0199 & 0.0816\pmstd & 0.7770 & 0.7596 & 0.5867\pmstd \\
+\midrule
+\textcolor{gray}{Persistence} & \textcolor{gray}{0.2773} & \textcolor{gray}{0.0303} & \textcolor{gray}{0.1262} & \textcolor{gray}{0.6514} & \textcolor{gray}{0.5363} & \textcolor{gray}{0.2164} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+%--------------------------------------------------------------------------------------------------------------------
+\begin{table}[t]
+\centering
+\caption{\textbf{PASTIS early-season crop mapping} (mIoU \%, frozen features, trainable L-TAE + conv decoder; folds 1--3
+train, 4 selection, 5 test; mean $\pm$ std over 3 probe seeds, one world-model seed). The model observes 50 days
+(from 1 March 2019) and forecasts the next 100; the probe segments crops from observed + forecast tokens; ``+ true'' uses
+the encoder tokens of the true future (ceiling). Gain: paired difference to observed only; recovered: gain / (true $-$
+observed). Hybrid at the same checkpoint as Tables~\ref{tab:en21}--\ref{tab:seasonal_pairs} (no pixel decoder involved).}
+\label{tab:pastis}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{l|ccccc}
+\toprule
+Labels & Observed & + forecast & + true & Gain & Recovered \\
+\midrule
+100\% & 17.97 & 22.85 & 30.39 & $+4.88 \pm 0.58$ & 39\% \\
+10\%  & 11.82 & 15.94 & 18.54 & $+4.12 \pm 0.45$ & 61\% \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+%--------------------------------------------------------------------------------------------------------------------
+\begin{table*}[t]
+\centering
+\caption{\textbf{Input ablations on downstream tasks} (hybrid, step-29000 checkpoint, \emph{frozen} EO-VAE decoder;
+\TODO{rerun with the aligned decoder, Phase 3}). Each conditioning input is dropped at random in training (15\% of
+clips) and switched off at evaluation. PASTIS: change in early-season mIoU (\%) relative to the full model, mean $\pm$
+std over 3 probe seeds with identical labelled subsets. No entry is bold \TODO{mark entries whose paired-bootstrap CI
+excludes the full model}.}
+\label{tab:ablations}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{l|ccc|ccc|cc}
+\toprule
+\multirow{2}{*}{Input switched off} & \multicolumn{3}{c|}{Extreme Summer} & \multicolumn{3}{c|}{Seasonal pairs} & \multicolumn{2}{c}{PASTIS $\Delta$mIoU} \\
+ & N-MAE$\downarrow$ & TN-MAE$\downarrow$ & DAE$\downarrow$ & DHR$\uparrow$ & PDC$\uparrow$ & $|$DRR$-1|\downarrow$ & 100\% labels & 10\% labels \\
+\midrule
+None (full model)      & 0.1316 & 0.1468 & 0.1565 & 0.7235 & 0.5517 & 0.0068 & 22.85 (abs.) & 15.94 (abs.) \\
+Weather (ERA5 action)  & 0.1216 & 0.1329 & 0.2032 & 0.6408 & 0.4237 & 0.1361 & $+0.46 \pm 0.11$ & $-0.01 \pm 0.39$ \\
+Land context (Tessera) & 0.1385 & 0.1560 & 0.1387 & 0.7379 & 0.5525 & 0.0505 & $-0.79 \pm 0.44$ & $-0.88 \pm 0.12$ \\
+Date (state)           & 0.1346 & 0.1519 & 0.1515 & 0.7285 & 0.5322 & 0.0063 & $+0.20 \pm 0.23$ & $-0.08 \pm 0.02$ \\
+Terrain (DEM)          & 0.1315 & 0.1466 & 0.1584 & 0.7221 & 0.5487 & 0.0028 & $+0.50 \pm 0.15$ & $+0.08 \pm 0.22$ \\
+Weather and Tessera    & 0.1267 & 0.1382 & 0.1866 & 0.6351 & 0.3820 & 0.1736 & $-0.82 \pm 0.19$ & $-0.98 \pm 0.38$ \\
+\bottomrule
+\end{tabular}}
+\end{table*}

@@ -1,0 +1,16 @@
+#!/bin/bash
+#SBATCH --job-name=eoj-hybrid
+#SBATCH --partition=cscc-gpu-p
+#SBATCH --qos=cscc-gpu-qos
+#SBATCH --gres=gpu:1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=16
+#SBATCH --mem=128G
+#SBATCH --time=24:00:00
+#SBATCH --exclude=gpu-05,gpu-51,gpu-54
+#SBATCH --requeue
+#SBATCH --output=/home/diaa.abuhani/eojepa/logs/stage2_ac_hybrid-%j.out
+# Hybrid world model (configs/stage2_ac_hybrid.yaml). Resumable from runs/stage2_ac_hybrid/last.pt.
+set -euo pipefail
+source /home/diaa.abuhani/eojepa/code/slurm/preflight.sh
+$PY -u train_stage2_ac.py --config configs/stage2_ac_hybrid.yaml "$@"

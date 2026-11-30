@@ -1,0 +1,128 @@
+\begin{table*}[t]
+\centering
+\caption{\textbf{Extreme Summer Benchmark.} TN-MAE (trough-frame NDVI MAE) and DAE (drop-amplitude error)
+under low-, mid- and high-intensity extreme-event bins. ``*'' marks models finetuned from pretrained weights.
+Our models use the residual pixel read-out; ENS was not computed on this benchmark for our models. Rows without
+``DOFA'' use the V-JEPA~2 encoder; ``DOFA'' rows use a frozen DOFA ViT-B encoder (``+ EN21 MAE'': DOFA further
+adapted by masked autoencoding on EarthNet2021). ``+ Tessera'': previous-year Tessera embeddings as land context.
+Persistence (last cloud-free context pixel) is shown for reference and not ranked. Bold: best; underline: second best.}
+\label{tab:extreme_summer}
+\setlength{\tabcolsep}{5pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccc|cc|cc|cc}
+\toprule
+\multirow{2}{*}{Model} & \multirow{2}{*}{ENS$\uparrow$} & \multirow{2}{*}{P-MAE$\downarrow$} & \multirow{2}{*}{N-MAE$\downarrow$}
+ & \multicolumn{2}{c|}{Low bin} & \multicolumn{2}{c|}{Mid bin} & \multicolumn{2}{c}{High bin} \\
+\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+ & & & & TN-MAE$\downarrow$ & DAE$\downarrow$ & TN-MAE$\downarrow$ & DAE$\downarrow$ & TN-MAE$\downarrow$ & DAE$\downarrow$ \\
+\midrule
+\multicolumn{10}{l}{\textit{Deterministic Models}} \\
+SimVP           & 0.1177 & 0.0686 & 0.1846 & 0.2142 & 0.2857 & 0.2275 & 0.2844 & 0.2247 & 0.2896 \\
+PhyDNet         & 0.1157 & 0.0918 & 0.2639 & 0.2733 & 0.3317 & 0.2761 & 0.3464 & 0.2458 & 0.3458 \\
+PredRNN         & 0.0589 & 0.1357 & 0.3757 & 0.3782 & 0.3169 & 0.3812 & 0.3226 & 0.3721 & 0.3154 \\
+PredRNN v2      & 0.1435 & 0.0655 & 0.2358 & 0.2643 & 0.2961 & 0.2874 & 0.3098 & 0.2749 & 0.3073 \\
+TAU             & 0.1348 & 0.0781 & 0.2293 & 0.2456 & 0.3229 & 0.2553 & 0.3525 & 0.2441 & 0.3488 \\
+Earthformer     & \underline{0.2539} & \underline{0.0355} & \textbf{0.1099} & \underline{0.1271} & 0.2227 & \underline{0.1348} & 0.2801 & \underline{0.1338} & 0.3084 \\
+\midrule
+\multicolumn{10}{l}{\textit{Generative Models}} \\
+Wan2.1-Fun-InP* & 0.2028 & 0.0434 & 0.1345 & 0.1371 & 0.2176 & 0.1447 & 0.2538 & 0.1426 & 0.2694 \\
+Latte           & 0.1480 & 0.0581 & 0.1983 & 0.1934 & 0.2342 & 0.1972 & 0.2868 & 0.2020 & 0.3017 \\
+EO-WM           & \textbf{0.2543} & \textbf{0.0332} & \underline{0.1106} & \textbf{0.1266} & 0.2192 & \textbf{0.1296} & 0.2427 & \textbf{0.1281} & 0.2372 \\
+\midrule
+\multicolumn{10}{l}{\textit{Latent World Models (Ours)}} \\
+EO-JEPA (joint, hand-made weather)                  & -- & 0.0512 & 0.1787 & 0.1724 & 0.1812 & 0.1884 & 0.2301 & 0.2275 & 0.2389 \\
+EO-JEPA-AC, hand-made weather                       & -- & 0.0510 & 0.1761 & 0.1730 & 0.1950 & 0.1824 & 0.2527 & 0.2202 & 0.2505 \\
+EO-JEPA-AC, learned meteo (E-OBS)                   & -- & 0.0501 & 0.1791 & 0.1707 & \underline{0.1727} & 0.1861 & 0.2203 & 0.2339 & 0.2252 \\
+EO-JEPA-AC, learned meteo + ERA5-Land               & -- & 0.0503 & 0.1792 & 0.1715 & 0.1788 & 0.1889 & 0.2314 & 0.2324 & 0.2273 \\
+EO-JEPA-AC, learned meteo (E-OBS), DOFA             & -- & 0.0442 & 0.1769 & 0.1767 & 0.1729 & 0.1933 & \textbf{0.2173} & 0.2345 & \textbf{0.2086} \\
+EO-JEPA-AC, learned meteo (E-OBS), DOFA + EN21 MAE  & -- & 0.0459 & 0.1828 & 0.1813 & 0.1915 & 0.2006 & 0.2200 & 0.2639 & \underline{0.2151} \\
+EO-JEPA-AC, learned meteo + Tessera, DOFA           & -- & 0.0438 & 0.1716 & 0.1740 & \textbf{0.1689} & 0.1906 & \underline{0.2188} & 0.2147 & 0.2193 \\
+\midrule
+\textcolor{gray}{Persistence (last cloud-free pixel)} & \textcolor{gray}{--} & \textcolor{gray}{0.0614} & \textcolor{gray}{0.1728}
+ & \textcolor{gray}{0.1766} & \textcolor{gray}{0.2822} & \textcolor{gray}{0.1857} & \textcolor{gray}{0.4271} & \textcolor{gray}{0.1969} & \textcolor{gray}{0.4640} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{\textbf{Seasonal Matched-Pair Benchmark.} ``*'' marks models finetuned from pretrained weights.
+DRR$_\text{mean}$: mean divergence-response ratio (ideal 1; ranked by distance to 1). PDC$_\text{sp}$: Spearman
+paired divergence correlation. Our models use the residual pixel read-out; ENS was not computed on this benchmark for
+our models. Encoders and land context as in Table~\ref{tab:extreme_summer}. Persistence is shown for reference and
+not ranked. Bold: best; underline: second best.}
+\label{tab:seasonal_pairs}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+Model & ENS$\uparrow$ & Pixel-MAE$\downarrow$ & NDVI-MAE$\downarrow$ & DRR$_\text{mean}\!\rightarrow\!1$ & DHR$\uparrow$ & PDC$_\text{sp}\uparrow$ \\
+\midrule
+\multicolumn{7}{l}{\textit{Deterministic Models}} \\
+SimVP           & 0.2098 & 0.0475 & 0.1586 & 1.4467 & 0.4938 & 0.1606 \\
+PhyDNet         & 0.0626 & 0.1124 & 0.3233 & 1.5278 & 0.5049 & 0.0362 \\
+PredRNN         & 0.0312 & 0.1325 & 0.3936 & 0.1619 & 0.4436 & $-$0.1503 \\
+PredRNN v2      & 0.1868 & 0.1070 & 0.3614 & 0.3961 & 0.5049 & 0.1227 \\
+TAU             & 0.1735 & 0.0482 & 0.1512 & 0.5183 & 0.4948 & 0.1386 \\
+Earthformer     & \underline{0.2879} & 0.0280 & 0.1109 & 0.6302 & 0.5551 & 0.1814 \\
+\midrule
+\multicolumn{7}{l}{\textit{Generative Models}} \\
+Wan2.1-Fun-InP* & 0.2537 & 0.0325 & 0.1208 & 0.7066 & 0.6050 & 0.2809 \\
+Latte           & 0.2050 & 0.0455 & 0.1680 & 1.4021 & 0.5613 & 0.1882 \\
+EO-WM           & \textbf{0.3022} & \textbf{0.0222} & \underline{0.1012} & 0.6927 & \underline{0.6522} & 0.2942 \\
+\midrule
+\multicolumn{7}{l}{\textit{Latent World Models (Ours)}} \\
+EO-JEPA (joint, hand-made weather)                  & -- & 0.0253 & 0.1062 & 0.8094 & 0.5246 & 0.2903 \\
+EO-JEPA-AC, hand-made weather                       & -- & 0.0256 & 0.1064 & \underline{0.8508} & 0.5514 & 0.1307 \\
+EO-JEPA-AC, learned meteo (E-OBS)                   & -- & 0.0250 & 0.1080 & 0.8213 & 0.5778 & 0.3213 \\
+EO-JEPA-AC, learned meteo + ERA5-Land               & -- & 0.0252 & 0.1072 & \textbf{0.8638} & 0.5886 & 0.2483 \\
+EO-JEPA-AC, learned meteo (E-OBS), DOFA             & -- & 0.0245 & \textbf{0.1007} & 0.7632 & 0.6307 & 0.3337 \\
+EO-JEPA-AC, learned meteo (E-OBS), DOFA + EN21 MAE  & -- & 0.0246 & 0.1013 & 0.7830 & 0.6271 & \underline{0.3354} \\
+EO-JEPA-AC, learned meteo + Tessera, DOFA           & -- & \underline{0.0244} & 0.1013 & 0.7664 & \textbf{0.6562} & \textbf{0.3738} \\
+\midrule
+\textcolor{gray}{Persistence (last cloud-free pixel)} & \textcolor{gray}{--} & \textcolor{gray}{0.0303} & \textcolor{gray}{0.1262}
+ & \textcolor{gray}{0.6514} & \textcolor{gray}{0.5363} & \textcolor{gray}{0.2164} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{\textbf{EarthNet2021 IID and OOD test tracks} (official EarthNetScore, toolkit v0.3.11).
+Baselines from the EarthNet2021 paper; $^\dagger$ConvLSTM IID score as quoted in CSP.
+Our models use the residual pixel read-out, one deterministic forecast per cube; encoders and land context as in
+Table~\ref{tab:extreme_summer}. Gap: oracle-normalised ENS, $(\mathrm{ENS}-\mathrm{ENS}_\mathrm{pers})/
+(\mathrm{ENS}_\mathrm{oracle}-\mathrm{ENS}_\mathrm{pers})$, the share of the persistence-to-oracle range the forecast
+closes, where persistence repeats the last cloud-free pixel and the oracle is the same read-out architecture trained
+on the encoder tokens of the true future frames. It separates the world model from the pixel read-out; the oracle is a
+reference rather than a strict bound (values above 1 are possible), and it is undefined for pixel-space baselines.
+The EarthNet2021 persistence baseline averages the cloud-free context pixels; ours repeats the last cloud-free pixel.
+Persistence rows are not ranked. Bold: best; underline: second best.}
+\label{tab:en21}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{l|cccccc|cccccc}
+\toprule
+\multirow{2}{*}{Model} & \multicolumn{6}{c|}{IID} & \multicolumn{6}{c}{OOD} \\
+ & ENS$\uparrow$ & MAD$\uparrow$ & OLS$\uparrow$ & EMD$\uparrow$ & SSIM$\uparrow$ & Gap$\uparrow$ & ENS$\uparrow$ & MAD$\uparrow$ & OLS$\uparrow$ & EMD$\uparrow$ & SSIM$\uparrow$ & Gap$\uparrow$ \\
+\midrule
+Arcon                                               & 0.2803 & 0.2414 & 0.3216 & 0.2258 & 0.3863 & -- & 0.2655 & 0.2314 & 0.3088 & 0.2177 & 0.3432 & -- \\
+Channel-U-Net                                       & 0.2902 & 0.2482 & \textbf{0.3381} & 0.2336 & 0.3973 & -- & 0.2854 & 0.2402 & \textbf{0.3390} & 0.2371 & \textbf{0.3721} & -- \\
+ConvLSTM$^\dagger$                                  & \textbf{0.3266} & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+\midrule
+\multicolumn{13}{l}{\textit{Latent World Models (Ours)}} \\
+EO-JEPA (joint, hand-made weather)                  & 0.2918 & \underline{0.2497} & 0.3307 & 0.2382 & 0.4031 & 0.894 & 0.2799 & 0.2368 & 0.3274 & 0.2365 & 0.3589 & 0.629 \\
+EO-JEPA-AC, hand-made weather                       & 0.2904 & 0.2483 & 0.3305 & 0.2379 & 0.3975 & \underline{1.016} & 0.2782 & 0.2343 & 0.3274 & 0.2377 & 0.3508 & 0.650 \\
+EO-JEPA-AC, learned meteo (E-OBS)                   & 0.2914 & 0.2490 & 0.3307 & \underline{0.2388} & 0.4000 & \textbf{1.033} & 0.2814 & 0.2368 & 0.3288 & 0.2405 & 0.3579 & 0.799 \\
+EO-JEPA-AC, learned meteo + ERA5-Land               & 0.2910 & 0.2489 & 0.3303 & 0.2383 & 0.3995 & 0.981 & 0.2817 & 0.2372 & 0.3293 & 0.2404 & 0.3586 & 0.784 \\
+EO-JEPA-AC, learned meteo (E-OBS), DOFA             & 0.2927 & 0.2496 & 0.3338 & \underline{0.2388} & \underline{0.4035} & 0.902 & \underline{0.2855} & \underline{0.2403} & 0.3342 & \underline{0.2408} & 0.3701 & \underline{0.814} \\
+EO-JEPA-AC, learned meteo (E-OBS), DOFA + EN21 MAE  & 0.2914 & 0.2488 & 0.3325 & 0.2381 & 0.3999 & 0.866 & 0.2845 & 0.2399 & 0.3320 & 0.2406 & 0.3672 & 0.803 \\
+EO-JEPA-AC, learned meteo + Tessera, DOFA           & \underline{0.2935} & \textbf{0.2500} & \underline{0.3343} & \textbf{0.2398} & \textbf{0.4051} & 0.931 & \textbf{0.2869} & \textbf{0.2410} & \underline{0.3351} & \textbf{0.2429} & \underline{0.3716} & \textbf{0.862} \\
+\midrule
+\textcolor{gray}{Persistence, EarthNet2021 (context mean)} & \textcolor{gray}{0.2625} & \textcolor{gray}{0.2315} & \textcolor{gray}{0.3239} & \textcolor{gray}{0.2099} & \textcolor{gray}{0.3265} & \textcolor{gray}{--}
+ & \textcolor{gray}{0.2587} & \textcolor{gray}{0.2248} & \textcolor{gray}{0.3236} & \textcolor{gray}{0.2123} & \textcolor{gray}{0.3112} & \textcolor{gray}{--} \\
+\textcolor{gray}{Persistence, ours (last cloud-free pixel)} & \textcolor{gray}{0.2708} & \textcolor{gray}{0.2360} & \textcolor{gray}{0.3239} & \textcolor{gray}{0.2213} & \textcolor{gray}{0.3419} & \textcolor{gray}{0.000}
+ & \textcolor{gray}{0.2649} & \textcolor{gray}{0.2279} & \textcolor{gray}{0.3236} & \textcolor{gray}{0.2234} & \textcolor{gray}{0.3177} & \textcolor{gray}{0.000} \\
+\bottomrule
+\end{tabular}}
+\end{table*}

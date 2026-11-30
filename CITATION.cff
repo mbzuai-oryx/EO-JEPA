@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+license: MIT
+message: "If you use this code, the EO-JEPA weights or results, please cite the paper below."
+title: "EO-JEPA: Learning Long-Horizon Dynamics of Earth Observation"
+repository-code: "https://github.com/Diaa340/EO-JEPA"
+url: "https://diaa340.github.io/EO-JEPA/"
+authors:
+  - family-names: Abuhani
+    given-names: Diaa Addeen
+    affiliation: "Mohamed bin Zayed University of Artificial Intelligence; Massachusetts Institute of Technology"
+  - family-names: Abouelhadid
+    given-names: Mohamed Atef
+    affiliation: "Mohamed bin Zayed University of Artificial Intelligence"
+  - family-names: Munir
+    given-names: Muhammad Akhtar
+    affiliation: "Mohamed bin Zayed University of Artificial Intelligence"
+  - family-names: Debary
+    given-names: Hiyam
+    affiliation: "IBM"
+  - family-names: Khan
+    given-names: Fahad Shahbaz
+    affiliation: "Mohamed bin Zayed University of Artificial Intelligence; Linköping University"
+  - family-names: Khan
+    given-names: Salman
+    affiliation: "Mohamed bin Zayed University of Artificial Intelligence; Australian National University"
+keywords: [earth observation, remote sensing, world model, JEPA, forecasting, Sentinel-2, weather, EarthNet2021]
+preferred-citation:
+  type: article
+  title: "EO-JEPA: Learning Long-Horizon Dynamics of Earth Observation"
+  journal: "arXiv preprint"
+  year: 2026
+  authors:
+    - family-names: Abuhani
+      given-names: Diaa Addeen
+    - family-names: Abouelhadid
+      given-names: Mohamed Atef
+    - family-names: Munir
+      given-names: Muhammad Akhtar
+    - family-names: Debary
+      given-names: Hiyam
+    - family-names: Khan
+      given-names: Fahad Shahbaz
+    - family-names: Khan
+      given-names: Salman

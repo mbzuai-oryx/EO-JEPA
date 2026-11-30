@@ -1,0 +1,34 @@
+# Stage 1: encoder adaptation (continued V-JEPA 2 pretraining on EarthNet2021)
+data:
+  root: /nfs-stor/diaa.abuhani/eojepa/data/earthnet2021
+  stats: /nfs-stor/diaa.abuhani/eojepa/stats/stats.npz
+  weather: /nfs-stor/diaa.abuhani/eojepa/stats/weather_train.npz
+  val_frac: 0.02
+  workers: 10
+  val_workers: 4
+model:
+  pretrained: /home/diaa.abuhani/predictive_jepa_streaming_pilot/models/vjepa2-vitl-fpc64-256
+  patch: 8
+  grad_ckpt: true
+loss:
+  token_valid_frac: 0.5      # a tubelet token counts as valid if >= 50% of its pixels are cloud-free
+optim:
+  batch_size: 8
+  lr: 2.0e-5                 # encoder peak LR (low: continued pretraining)
+  final_lr: 1.0e-6
+  pred_lr_scale: 5.0         # predictor 1e-4
+  patch_lr_scale: 10.0       # resized 4-channel patch embedding 2e-4
+  wd: 0.04
+  warmup: 1000
+  total_steps: 30000
+  clip: 1.0
+ema:
+  start: 0.998
+  end: 1.0
+run:
+  dir: /nfs-stor/diaa.abuhani/eojepa/runs/stage1
+  seed: 0
+  log_every: 50
+  val_every: 1000
+  val_batches: 0             # 0 = full 2% hold-out
+  budget_h: 24

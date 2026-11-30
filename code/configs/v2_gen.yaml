@@ -1,0 +1,33 @@
+# v2 forcing world model on GreenEarthNet (train_v2.py): frozen EO-VAE state tokens, ERA5 step-statistics forcing,
+# block-causal 12 x 384 predictor from V-JEPA 2 (stage-1 checkpoint), CRPS ensemble (PLAN_weather_response.md s. 10-11).
+data:
+  train_split: train
+  val_split: val_chopped
+  weather: weather          # forcing source under gen/: weather (ERA5 0.25 deg) | weather_era5land (ERA5-Land 0.1 deg + ERA5 cloud)
+  workers: 10
+  val_workers: 4
+model:
+  stage1_ckpt: /nfs-stor/diaa.abuhani/eojepa/runs/stage1/best.pt
+  p_drop: 0.15              # forcing -> null token per clip (no-weather ablation, guidance)
+  noise_dim: 32
+  members: 2                # fair CRPS needs >= 2
+  grad_ckpt: true
+loss:
+  token_valid_frac: 0.5     # a frame token is a target if >= 50 % of its 8 x 8 pixels are clear (s2_dlmask == 0)
+  rollout_passes: [2, 3, 4]
+optim:
+  batch_size: 8             # cubes; x members = sequences per step
+  lr: 1.0e-4
+  new_lr_scale: 3.0
+  final_lr: 1.0e-6
+  wd: 0.04
+  warmup: 1000
+  total_steps: 30000
+  clip: 1.0
+run:
+  dir: /nfs-stor/diaa.abuhani/eojepa/runs/v2_gen
+  seed: 0
+  log_every: 50
+  val_every: 1000
+  val_batches: 0
+  budget_h: 22.5            # below the 24 h Slurm limit (resumable from last.pt)

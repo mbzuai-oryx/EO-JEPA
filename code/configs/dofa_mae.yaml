@@ -1,0 +1,32 @@
+# Continued DOFA MAE pretraining on EarthNet2021 frames (encoder adaptation for the DOFA world model)
+data:
+  root: /nfs-stor/diaa.abuhani/eojepa/data/earthnet2021
+  stats: /nfs-stor/diaa.abuhani/eojepa/stats/stats.npz
+  weather: /nfs-stor/diaa.abuhani/eojepa/stats/weather_train.npz
+  val_frac: 0.02
+  workers: 12
+  val_workers: 4
+  min_valid: 0.95          # only mostly cloud-free frames are reconstructed
+  frames_per_cube: 4       # clear frames sampled per cube per step
+  max_frames: 64           # frames per step (16 cubes x 4)
+mae:
+  init_ckpt: /nfs-stor/diaa.abuhani/eojepa/weights/dofa/DOFA_ViT_base_e100_mae_only.pth
+  mask_ratio: 0.75         # DOFA pretraining setting
+  decoder_only_steps: 3000 # phase 1: warm up the (poorly transferring) released decoder, encoder frozen
+  enc_lr_scale: 0.5        # phase 2: encoder LR relative to the decoder
+  enc_ramp_steps: 1000     # encoder LR ramps in linearly after phase 1
+optim:
+  batch_size: 16           # cubes per step
+  lr: 3.0e-5               # DOFA blr 1.2e-4 x 64 / 256
+  final_lr: 1.0e-6
+  wd: 0.05                 # DOFA pretraining setting
+  warmup: 1000
+  total_steps: 20000
+  clip: 1.0
+run:
+  dir: /nfs-stor/diaa.abuhani/eojepa/runs/dofa_mae
+  seed: 0
+  log_every: 50
+  val_every: 2000
+  ref_batches: 8
+  budget_h: 23

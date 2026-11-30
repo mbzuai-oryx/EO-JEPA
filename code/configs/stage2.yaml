@@ -1,0 +1,36 @@
+# Stage 2: forecasting predictor, frozen stage-1 encoder
+data:
+  root: /nfs-stor/diaa.abuhani/eojepa/data/earthnet2021
+  stats: /nfs-stor/diaa.abuhani/eojepa/stats/stats.npz
+  weather: /nfs-stor/diaa.abuhani/eojepa/stats/weather_train.npz
+  val_frac: 0.02
+  workers: 10
+  val_workers: 4
+model:
+  stage1_ckpt: /nfs-stor/diaa.abuhani/eojepa/runs/stage1/best.pt
+  inject_every: 4            # c_spatial re-injected before blocks 4, 8 via zero-init gates
+  p_anom_drop: 0.15
+  latent: laplace            # none | noise | flow | laplace
+  z_dim: 32
+  flow_width: 512
+  flow_depth: 3
+  grad_ckpt: true
+loss:
+  token_valid_frac: 0.5
+  latent_weight: 0.5         # weight of the latent-head loss (flow MSE or Laplace NLL)
+optim:
+  batch_size: 8
+  lr: 1.0e-4                 # pretrained predictor weights
+  new_lr_scale: 3.0          # weather modules, gates, latent head
+  final_lr: 1.0e-6
+  wd: 0.04
+  warmup: 1000
+  total_steps: 30000
+  clip: 1.0
+run:
+  dir: /nfs-stor/diaa.abuhani/eojepa/runs/stage2
+  seed: 0
+  log_every: 50
+  val_every: 1000
+  val_batches: 0
+  budget_h: 24

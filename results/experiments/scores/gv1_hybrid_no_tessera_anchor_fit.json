@@ -1,0 +1,21 @@
+{
+ "pred": "/nfs-stor/diaa.abuhani/eojepa/preds/gv1_hybrid_nc/no_tessera",
+ "n_cubes": 952,
+ "rmse_pixel_raw": 0.16481271051601915,
+ "candidates": {
+  "1": {
+   "alpha": 0.47491880460195895,
+   "rmse_pixel": 0.1593113835532716
+  },
+  "3": {
+   "alpha": 0.32386256429926563,
+   "rmse_pixel": 0.16102524353958705
+  },
+  "5": {
+   "alpha": 0.2672328946700658,
+   "rmse_pixel": 0.16156840109131335
+  }
+ },
+ "K": 1,
+ "alpha": 0.47491880460195895
+}

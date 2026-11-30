@@ -1,0 +1,32 @@
+\begin{table*}[t]
+\centering
+\caption{\textbf{EarthNet2021 long-horizon tracks} (official EarthNetScore, toolkit v0.3.11). Extreme: 20 context $\rightarrow$ 40 target frames (200 days); Seasonal: 70 $\rightarrow$ 140 (700 days). Published rows as reported (EarthNet2021; Diaconu et al.\ 2022; Kladny et al.\ 2022); Earthformer and EO-WM report no long-horizon tracks. Ours: chunked rollout of 150-day windows; weather fade: weather in the first chunk only; anchor: per-chunk blend with persistence / same-season context pixel, weights chosen on held-out tiles (on Extreme it selects the aligned model alone in every chunk). Gray rows are not ranked. Bold: best; underline: second best.}
+\label{tab:long}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{l|ccccc|ccccc}
+\toprule
+\multirow{2}{*}{Model} & \multicolumn{5}{c|}{Extreme (200 days)} & \multicolumn{5}{c}{Seasonal (700 days)} \\
+ & ENS$\uparrow$ & MAD$\uparrow$ & OLS$\uparrow$ & EMD$\uparrow$ & SSIM$\uparrow$ & ENS$\uparrow$ & MAD$\uparrow$ & OLS$\uparrow$ & EMD$\uparrow$ & SSIM$\uparrow$ \\
+\midrule
+\multicolumn{11}{l}{\textit{Published}} \\
+Channel-U-Net & 0.236 & 0.229 & 0.297 & 0.206 & 0.231 & 0.196 & 0.217 & 0.381 & 0.190 & 0.126 \\
+Arcon & 0.222 & 0.224 & 0.275 & 0.198 & 0.208 & 0.159 & 0.201 & 0.379 & 0.179 & 0.083 \\
+ConvLSTM & 0.214 & 0.214 & 0.291 & 0.188 & 0.190 & 0.219 & 0.215 & 0.378 & 0.200 & 0.169 \\
+SGConvLSTM & 0.274 & 0.237 & 0.320 & 0.228 & 0.350 & 0.216 & 0.221 & 0.376 & 0.172 & 0.182 \\
+SGEDConvLSTM & 0.260 & 0.230 & 0.316 & 0.219 & 0.299 & 0.179 & 0.206 & 0.358 & 0.154 & 0.122 \\
+\midrule
+\multicolumn{11}{l}{\textit{Latent world models (ours)}} \\
+EO-JEPA-AC, frozen decoder & 0.245 & 0.227 & 0.287 & 0.213 & 0.267 & 0.202 & 0.212 & 0.379 & 0.191 & 0.139 \\
+\quad + weather fade & 0.250 & 0.227 & 0.301 & 0.217 & 0.271 & 0.208 & 0.214 & 0.379 & 0.201 & 0.144 \\
+\quad + anchor (cross-fit) & 0.261 & 0.232 & 0.312 & 0.219 & 0.306 & \underline{0.281} & \underline{0.236} & 0.386 & \underline{0.239} & \underline{0.311} \\
+EO-JEPA-AC, aligned decoder & \underline{0.282} & \textbf{0.244} & \underline{0.320} & \textbf{0.233} & \textbf{0.374} & 0.263 & 0.234 & \underline{0.392} & 0.228 & 0.252 \\
+\quad + weather fade & 0.278 & \underline{0.243} & 0.314 & \underline{0.229} & \underline{0.369} & 0.260 & 0.233 & 0.390 & 0.226 & 0.243 \\
+\quad + anchor (cross-fit) & \textbf{0.282} & \textbf{0.244} & \textbf{0.320} & \textbf{0.233} & \textbf{0.374} & \textbf{0.292} & \textbf{0.241} & \textbf{0.392} & \textbf{0.245} & \textbf{0.344} \\
+\midrule
+\textcolor{gray}{Persistence (EarthNet2021, context mean)} & \textcolor{gray}{0.194} & \textcolor{gray}{0.216} & \textcolor{gray}{0.281} & \textcolor{gray}{0.161} & \textcolor{gray}{0.161} & \textcolor{gray}{0.268} & \textcolor{gray}{0.233} & \textcolor{gray}{0.385} & \textcolor{gray}{0.203} & \textcolor{gray}{0.318} \\
+\textcolor{gray}{Persistence (ours, last cloud-free pixel)} & \textcolor{gray}{0.183} & \textcolor{gray}{0.212} & \textcolor{gray}{0.281} & \textcolor{gray}{0.162} & \textcolor{gray}{0.135} & \textcolor{gray}{0.210} & \textcolor{gray}{0.218} & \textcolor{gray}{0.385} & \textcolor{gray}{0.179} & \textcolor{gray}{0.160} \\
+\textcolor{gray}{Seasonal anchor (same time of year)} & -- & -- & -- & -- & -- & \textcolor{gray}{0.262} & \textcolor{gray}{0.231} & \textcolor{gray}{0.373} & \textcolor{gray}{0.246} & \textcolor{gray}{0.239} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
