@@ -27,7 +27,9 @@ keywords: [earth observation, remote sensing, world model, JEPA, forecasting, Se
 preferred-citation:
   type: article
   title: "EO-JEPA: Learning Long-Horizon Dynamics of Earth Observation"
-  journal: "arXiv preprint"
+  journal: "arXiv preprint arXiv:2611.41220"
+  doi: "10.48550/arXiv.2611.41220"
+  url: "https://arxiv.org/abs/2611.41220"
   year: 2026
   authors:
     - family-names: Abuhani

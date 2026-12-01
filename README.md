@@ -8,7 +8,7 @@
 <br><sup>\*</sup>Corresponding author
 
 [![Project page](https://img.shields.io/badge/Project-Page-1a6599?style=flat-square)](https://mbzuai-oryx.github.io/EO-JEPA/)
-[![Paper](https://img.shields.io/badge/arXiv-coming%20soon-b31b1b?style=flat-square)](#citation)
+[![Paper](https://img.shields.io/badge/arXiv-2611.41220-b31b1b?style=flat-square)](https://arxiv.org/abs/2611.41220)
 [![Model](https://img.shields.io/badge/Model-Hugging%20Face-ffcc4d?style=flat-square)](https://huggingface.co/Diaa241/EO-JEPA)
 [![Cite](https://img.shields.io/badge/Cite-BibTeX-3a8f5c?style=flat-square)](#citation)
 [![License: MIT](https://img.shields.io/badge/License-MIT-5b8bc7?style=flat-square)](LICENSE)
@@ -165,7 +165,7 @@ it requires.
   author  = {Abuhani, Diaa Addeen and Abouelhadid, Mohamed Atef and
              Munir, Muhammad Akhtar and Debary, Hiyam and
              Khan, Fahad Shahbaz and Khan, Salman},
-  journal = {arXiv preprint},
+  journal = {arXiv preprint arXiv:2611.41220},
   year    = {2026}
 }
 ```
